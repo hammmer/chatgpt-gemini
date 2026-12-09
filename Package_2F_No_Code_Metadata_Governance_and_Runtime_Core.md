@@ -1,18 +1,18 @@
 # FacilityFlow — Package 2F: No-Code Metadata, Governance & Runtime Core
 
 **Document Type:** Stage 2 Logical Database Architecture Addendum (No-Code Metadata, Governance & Runtime Core)  
-**Version:** `v1.7 — Draft for Technical Review`  
-**Status:** **Draft for Technical Review — Not Formally Approved.**  
+**Version:** `v1.7` *(Technical specification unchanged; formal approval recorded `2026-12-09`)*  
+**Status:** **APPROVED — Stage 2 Logical Database Design Addendum (Project-owner approval recorded 2026-12-09).**  
 **Date:** `2026-12-09`  
 **Schema Namespace:** `facilityflow` (PostgreSQL Logical Schema — Zero SQL/DDL, Zero Stage 3 RLS Policies, Zero Stage 4 Trigger SQL)  
 **Target Footprint:** **Exactly `36` New Core Logical Tables (`2F-T01`–`2F-T36`)** + **Traceable Existing-Table Amendment Register (`19` Core Amendments under `D-08` Option A + `1` Selected `D-06` Conditional Amendment = `20` Distinct Existing Tables Affected; `4` Optional Existing Amendments Explicitly Deferred)**  
-**Authoritative Design Basis:** `docs/architecture/FacilityFlow_No_Code_Architecture_and_Gap_Assessment.md` (`v2.0 — Template-Pack Anchor & Publication Semantics Reconciliation (2026-12-09)`), ratifying `ADR-NC-01`–`ADR-NC-08` and `D-01`–`D-08` (all Option A selected by user direction on `2026-12-09`)  
+**Authoritative Design Basis:** `docs/architecture/FacilityFlow_No_Code_Architecture_and_Gap_Assessment.md` (`v2.0` technical reconciliation; governance approval synchronized in `v2.2`, `2026-12-09`), ratifying `ADR-NC-01`–`ADR-NC-08` and `D-01`–`D-08` (all Option A selected by user direction on `2026-12-09`)  
 **Protected Upstream Stage 2 Baseline (Read-Only — Unmodified; Verified 1:1 Against Package 2E v1.3 `§0.3`, `§1.1`, `§1.2`):**  
 - `docs/database/stage-2/Package_2A_Platform_Identity_Organisations_and_Commercial_Core.md` (`37` tables: `2A-T01` `accounts` – `2A-T37` `collaboration_grant_mirrors`)  
 - `docs/database/stage-2/Package_2B_Portfolios_Sites_Locations_Occupancy_and_Workplace.md` (`20` tables: `2B-T01` `property_location_lookups` – `2B-T20` `space_assignments`)  
 - `docs/database/stage-2/Package_2C_Modules_01_to_05_Operational_Core.md` (`54` tables: `2C-T01` `operational_core_lookups` – `2C-T54` `fm_commercial_execution_extensions`)  
 - `docs/database/stage-2/Package_2D_Modules_06_to_14_Enterprise_Modules.md` (`65` tables: `2D-T01` `enterprise_module_lookups` – `2D-T65` `comments`)  
-- `docs/database/stage-2/Package_2E_Final_Schema_Consolidation_and_Cross_Package_Integration_Audit.md` (`v1.3`, `+1` new table `2E-T01` `iso_currencies` = `177` consolidated tables total)  
+- `docs/database/stage-2/Package_2E_Final_Schema_Consolidation_and_Cross_Package_Integration_Audit.md` (`v1.3` preserved baseline `+1` table `2E-T01` `iso_currencies` = `177` consolidated tables; companion master register `v1.4` remains **Draft for Integrated Stage 2 Review — Not Formally Approved**)  
 
 ### Revision History
 
@@ -26,14 +26,28 @@
 | **v1.5** | `2026-12-09` | Draft for Technical Review *(Not Formally Approved)* | Stage 19 Final State-Label & Markdown List Correction: synchronized with `Assessment v1.8` (`§13.1` `'pending'`/`'retrying'` claimable state fix) and `Working File v1.8`; formatted `2F-T34` ordered-list items `1.`–`6.` with continuous markers and indented `<450`-char sub-bullets to prevent detached markers; reiterated `'pending'`/`'retrying'` claimable states in `§10.5`. Zero schema or state-machine changes. |
 | **v1.6** | `2026-12-09` | Draft for Technical Review *(Not Formally Approved)* | Stage 20 Schema Integrity & Final List QA Correction: removed invalid `2F-T03.operation_type` default (`'upsert'`); added `2F-T01` `uq_csc_id_artifact_type` + typed composite FKs on `2F-T03`/`T12`; added 24-type `logical_anchor_id` allowlist & operation checks (`§10.1(D)`); tightened `2F-T04`/`T05`/`T06` & `2F-T34` envelope/FK/payload rules; formatted all `>=480`-char ordered-list items (`0` new tables/columns). |
 | **v1.7** | `2026-12-09` | Draft for Technical Review *(Not Formally Approved)* | Stage 21 Template-Pack Anchor & Publication Semantics Reconciliation: reconciled `§10.1(D)` & `§10.2` via staged atomic materialization of per-snapshot `2F-T11`/`2F-T12` anchors (`A_P1`→`A_P2`, rollback `R2`→`R3`); added `2F-T03` `uq_cav_account_id_type_anchor`, 4-col composite `fk_cav_parent_ver`, `ck_cav_operation_lineage`, and refined `ux_cav_anchor_rev` (`0` new tables/columns). |
+| **v1.7 (Approval Record)** | `2026-12-09` | **APPROVED — Stage 2 Logical Database Design Addendum** | Stage 23 Formal Logical-Design Approval recorded by project-owner direction (`2026-12-09`): approved `Package 2F v1.7` logical design baseline unchanged (`36` new core tables + `20` existing-table amendments; `4` deferred optional amendments & `O-1`/`O-2`/`O-3` excluded; separate document not merged into Package 2E). Zero technical or schema modifications; companion `Package 2E v1.4` remains Draft for Integrated Stage 2 Review; Stage 2 remains open. |
 
 ---
 
+## Formal Approval Record
+
+- **Approved Document:** **Package 2F `v1.7` — No-Code Metadata, Governance & Runtime Core** (`docs/database/stage-2/Package_2F_No_Code_Metadata_Governance_and_Runtime_Core.md`).
+- **Status:** **APPROVED — Stage 2 Logical Database Design Addendum (Project-owner approval recorded 2026-12-09).**
+- **Approval Date:** `2026-12-09` (9 December 2026).
+- **Approval Authority:** Project owner / user direction recorded in the project conversation on `2026-12-09`.
+- **Approval Scope:** Covers the complete logical database design baseline documented in `Package 2F v1.7`: exactly **`36` new core logical tables (`2F-T01`–`2F-T36`)** and **`20` distinct existing Stage 2 tables affected** (`19` core amendments under `D-08` Option A plus `1` selected `D-06` conditional amendment on `account_memberships` `2A-T09`), including all agreed scope classifications, relationships, constraints, publishing/versioning model, configuration inheritance, permission model, custom-entity model, automation/outbox model, and document/notification template model. The `4` deferred optional existing-table amendments (`2A-T36`, `2B-T01`, `2C-T01`, `2D-T01`) and optional new tables `O-1`, `O-2`, and `O-3` remain deferred/not selected. `Package 2F v1.7` remains a separate Stage 2 document and is not merged into Package 2E.
+- **Explicit Exclusions (Logical Design Only):** This approval does **not** approve `Package 2E v1.4`, does **not** close Stage 2, and does **not** include or authorize physical PostgreSQL SQL/DDL, Stage 3 RLS policies, Stage 4 trigger implementations, queue workers, application-code changes, Supabase/cloud provisioning, or runtime testing/implementation.
+- **Next Governance Gate:** Independent integrated technical review and formal approval of companion **`Package 2E v1.4`** (`Draft for Integrated Stage 2 Review — Not Formally Approved`), followed by explicit Stage 2 closure approval prior to Stage 3 and Stage 4.
+
 ## Governance & Stage Gate Notice
 
-1. **Draft Status:** This document is a **Draft for Technical Review — Not Formally Approved.** Formal user approval of Package 2F, consolidation into future **Package 2E v1.4** (`177 + 36 = 213` consolidated Stage 2 tables), and Stage 2 closure remain separate future gated activities. **Stage 2 remains open.**
-2. **Strict Read-Only Protection of Packages 2A–2E:** Packages 2A, 2B, 2C, 2D, and 2E v1.3 have **not** been modified. All surgical amendments to existing Stage 2 tables are specified in **§11** as traceable logical delta blueprints for future reconciliation into Package 2E v1.4 upon formal approval.
-3. **Zero Physical SQL/DDL & Zero Stage 3/4 Leakage:** This addendum expresses logical schema specifications only, matching Packages 2A–2E notation. It contains zero physical DDL statements, zero Stage 3 RLS policy definitions, zero Stage 4 trigger implementations, and makes zero claims of runtime implementation, cross-deployment testing, or external repository parity.
+1. **Approved Addendum Status & Open Stage 2 Gate:** This document (`Package 2F v1.7`) is **APPROVED — Stage 2 Logical Database Design Addendum (Project-owner approval recorded 2026-12-09)**.
+   - Companion master register **`Package 2E v1.4`** (`177 + 36 = 213` integrated Stage 2 design register tables) remains **`Draft for Integrated Stage 2 Review — Not Formally Approved`**.
+   - Integrated technical review of `Package 2E v1.4` and explicit formal Stage 2 closure remain separate future gated activities. **Stage 2 remains open.**
+2. **Strict Read-Only Protection of Packages 2A–2D & Six-Package Separation:** Packages `2A`, `2B`, `2C`, and `2D` remain locked and unmodified, and all six Stage 2 packages (`2A`–`2F`) remain separate documents.
+   - All surgical amendments to existing Stage 2 tables remain specified in **§11** and indexed (not merged) in companion **`Package 2E v1.4`** (`§14.4`).
+3. **Zero Physical SQL/DDL & Zero Stage 3/4 Leakage:** This approved addendum expresses logical schema specifications only, matching Packages `2A`–`2E` notation. It contains zero physical DDL statements, zero Stage 3 RLS policy definitions, zero Stage 4 trigger implementations, and makes zero claims of runtime implementation, cross-deployment testing, or external repository parity.
 
 ---
 
@@ -2177,7 +2191,7 @@ Every `config_artifact_versions` (`2F-T03`) and `config_dependencies` (`2F-T06`)
       - `detached`: Severed from upstream template upgrades; skipped automatically by the upgrade scanner unless the admin explicitly re-attaches or imports.
 2. **Signed `.ffconfig` Export/Import & Deployment Portability:** `config_transfer_jobs` (`2F-T13`) governs cryptographic signing, schema compatibility checks (`2F-T01`), and mandatory secret/PII exclusion scans (rejecting credentials, API tokens, webhook secrets, user emails, or operational business rows with `status = 'rejected_security'`).
    - All imports stage into draft `config_change_sets` (`2F-T02`) and pass full validation/approval before activation.
-   - The logical schema and `.ffconfig` envelope are designed for identical portability across **Shared Cloud**, **Dedicated Cloud**, and **Customer On-Premise** deployments. *(Governance note: cross-deployment round-trip implementation testing has not been performed — this document is a Stage 2 logical design draft.)*
+   - The logical schema and `.ffconfig` envelope are designed for identical portability across **Shared Cloud**, **Dedicated Cloud**, and **Customer On-Premise** deployments. *(Governance note: cross-deployment round-trip implementation testing has not been performed — this document is a Stage 2 logical database design specification only.)*
 
 ### 10.3 Granular Permissions & Separation of Duties (`ADR-NC-05`)
 Package 2F Group G3 (`2F-T14`–`2F-T19`) paired with existing Package 2A (`2A-T04`, `2A-T05`, `2A-T06`, `2A-T09`, `2A-T10`, `2A-T36`) explicitly separates nine authorization dimensions:
@@ -2220,8 +2234,8 @@ Package 2F Group G3 (`2F-T14`–`2F-T19`) paired with existing Package 2A (`2A-T
 
 ## 11. Complete Traceable Existing Stage 2 Table Amendment Register
 
-> **Transparency & Protection Rule:** Packages 2A–2E v1.3 remain **unmodified**. This register specifies every surgical delta required on existing Stage 2 tables for future reconciliation into **Package 2E v1.4** after formal Package 2F approval.  
-> **Exact Ratified Count:** **`19` Core Amendments (`D-08` Option A) + `1` Selected `D-06` Conditional Amendment (`2A-T09`) = `20` Distinct Existing Tables Affected** (plus **`4` Deferred Optional Existing-Table Amendments** kept strictly separate in §11.4).
+> **Transparency & Protection Rule:** Packages `2A`–`2D` remain locked and **unmodified**, and all six Stage 2 packages (`2A`–`2F`) remain separate documents. This approved register specifies every surgical delta required on existing Stage 2 tables, indexed in companion master register **Package 2E v1.4** (`Draft for Integrated Stage 2 Review — Not Formally Approved`, `§14.4`).  
+> **Exact Approved Count:** **`19` Core Amendments (`D-08` Option A) + `1` Selected `D-06` Conditional Amendment (`2A-T09`) = `20` Distinct Existing Tables Affected** (plus **`4` Deferred Optional Existing-Table Amendments** kept strictly separate in §11.4).
 
 ### 11.1 Core Existing Stage 2 Table Amendments (`19` Distinct Tables — Ratified under `D-08` Option A)
 
@@ -2308,9 +2322,10 @@ Consistent with Package 2E's `DAG-01` two-phase foreign-key deployment pattern (
 
 ### 12.2 Formal Gate Status
 
-- **Current Status:** **Draft for Technical Review — Not Formally Approved.**
-- **Stage 2 Status:** **Open.** Packages `2A`–`2E v1.3` remain unmodified.
-- **Future Gated Activities (Not Started):** Formal user technical review & approval of Package 2F → Consolidation into **Package 2E v1.4** (`213` tables) & Stage 2 closure → Stage 3 PostgreSQL RLS Matrix → Stage 4 Physical SQL/DDL & Trigger Migration Scripts.
+- **Current Status:** **APPROVED — Stage 2 Logical Database Design Addendum (Project-owner approval recorded 2026-12-09).** *(Logical design specification only — zero SQL/DDL, triggers, RLS, or runtime implementation.)*
+- **Companion Package 2E v1.4 Status:** **Draft for Integrated Stage 2 Review — Not Formally Approved.**
+- **Stage 2 Status:** **Open.** Packages `2A`–`2D` remain locked and unmodified; Packages `2A`–`2F` remain six separate documents.
+- **Next & Future Gated Activities (Not Started):** Independent integrated technical review & formal approval of **Package 2E v1.4** (`213`-table integrated design register) → Explicit formal user approval to close **Stage 2** → Stage 3 PostgreSQL RLS Matrix → Stage 4 Physical SQL/DDL & Trigger Migration Scripts.
 
 ---
 
@@ -2358,9 +2373,9 @@ Re-executed independently on `2026-12-09` (**Stage 21 Template-Pack Anchor & Pub
 | 15 | Selected `2A-T09.preferences_json` amendment transparently counted | **PASS** *(Confirmed Source Inspection)* | `Package_2A` `2A-T09` (`L437`) & `2F §1.2` (`D-06`), `§10.1`, `§11.2 #20`: counted as `19 core + 1 D-06 = 20` existing tables affected; `O-3` (`user_preferences`) omitted. | None |
 | 16 | Deferred tables (`O-1/2/3`), `D-07` overflow & 4 optional excluded | **PASS** *(Confirmed Source Inspection)* | `2F §§2–9` & `§11.4`: `0` `O-1/2/3` tables; `2F-T28` strictly 9 typed composite FKs (`0` overflow); `2A-T36` (`L1640`), `2B-T01` (`L103`), `2C-T01` (`L185`), `2D-T01` (`L209`) isolated in `§11.4`. | None |
 | 17 | All 20 existing-table amendments traceable to verified `2A–2E` IDs | **PASS** *(Confirmed Source Inspection)* | Direct 1:1 check of all `20` amended + `4` deferred `(table_name, table_id)` pairs in `§11.1`–`§11.4` vs. `2A`–`2D` headings & `2E v1.3 §1.2` (`L104–280`): `24/24` exact match. | None |
-| 18 | Zero DDL/RLS/`tenant_id`/`'USD'`, safe `mask_pattern`, clean QA | **PASS** *(Confirmed + Fixed v1.3–v1.7)* | `2F v1.7`: `0` DDL/RLS/`tenant_id`/`'USD'`; `2F-T17` bounded grammar; Draft status, Stage 2 open; `0` table errors, `0` standalone or `>=480`-char OL lines; DB/RLS/load/GitHub sync `NOT VERIFIED`. | Re-verified `v1.7` |
+| 18 | Zero DDL/RLS/`tenant_id`/`'USD'`, safe `mask_pattern`, clean QA | **PASS** *(Confirmed + Fixed v1.3–v1.7)* | `2F v1.7`: `0` DDL/RLS/`tenant_id`/`'USD'`; `2F-T17` bounded grammar; approved addendum (`2026-12-09`), Stage 2 open; `0` table/OL errors; DB/RLS/load/GitHub sync `NOT VERIFIED`. | Re-verified `v1.7` |
 | 19 | **Source-Package Inventory Reconciliation** (`2A–2D` vs `2E v1.3`) | **PASS** *(Confirmed Source Inspection)* | `2A(37:L120–1683)`, `2B(20:L103–1238)`, `2C(54:L185–2911)`, `2D(65:L209–3380)`, `2E v1.3` (`§0.3 L33`, `§1.1 L50`, `§1.2 L104–280`, `2E-T01 L580`): `177/177` exact match (`0` diffs); `2F-T20=177`. | Resolved `v1.1`; re-verified `v1.7` |
 
 ---
 
-*End of Package 2F (`v1.7 — Draft for Technical Review — Not Formally Approved`). Stage 2 remains open pending formal user review and approval.*
+*End of Package 2F (`v1.7` — **APPROVED — Stage 2 Logical Database Design Addendum**, project-owner approval recorded `2026-12-09`). Logical design only — zero SQL/DDL, RLS, triggers, or runtime implementation. Companion Package 2E `v1.4` remains Draft for Integrated Stage 2 Review — Not Formally Approved; Stage 2 remains open; Stage 3 and Stage 4 have not started.*
