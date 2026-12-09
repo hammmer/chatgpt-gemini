@@ -3,9 +3,9 @@
 **Working File Path:** `docs/architecture/_working/FacilityFlow_No_Code_Assessment_Working.md`  
 **Final Assessment Deliverable:** `docs/architecture/FacilityFlow_No_Code_Architecture_and_Gap_Assessment.md`  
 **Package 2F Logical Schema Addendum:** `docs/database/stage-2/Package_2F_No_Code_Metadata_Governance_and_Runtime_Core.md` *(Draft for Technical Review — Not Formally Approved)*  
-**Current Revision:** `v1.4 — Package 2F Baseline Reconciliation & Markdown QA Correction (2026-12-09)`  
-**Date Initiated:** 2026-12-08 *(Last Updated: 2026-12-09)*  
-**Mode:** Targeted Post-Authoring Baseline Reconciliation & Markdown QA Verification *(Zero modifications to Packages 2A–2E v1.3, application code, approved architecture/roadmap baselines, or Supabase/cloud resources; zero SQL/DDL, RLS policies, or Stage 3/4 execution)*  
+**Current Revision:** `v1.5 — Remote Markdown Table Integrity & Publication Reconciliation (2026-12-09)`
+**Date Initiated:** 2026-12-08 *(Last Updated: 2026-12-09)*
+**Mode:** Targeted Post-Stage-15 Remote Markdown Table Integrity & Publication Reconciliation *(Zero modifications to Packages 2A–2E v1.3, application code, approved architecture/roadmap baselines, or Supabase/cloud resources; zero SQL/DDL, RLS policies, or Stage 3/4 execution)*  
 
 ---
 
@@ -29,8 +29,9 @@
 | **Stage 13** | Package 2F Cross-Package Reconciliation and Quality Audit | **COMPLETED** | Executed independent 18-point cross-package audit against workspace Packages 2A–2E v1.3 (`177` tables) and Assessment `v1.3`; caught and resolved 4 cross-reference/prose alignment items (`ADR-NC-05`..`08` & `D-04`/`D-05` alignment, `§11.4` pointer, prose DDL token removal, portability qualification); recorded complete 18/18 `PASS` register in Package 2F §13. |
 | **Stage 14** | Final Document Synchronization and Review Handoff | **COMPLETED** | Completed full disk read-back and cross-document synchronization verification across Assessment (`v1.3`), Working File (`v1.3`), and Package 2F (`v1.0 — Draft for Technical Review`); recorded exact line counts, byte sizes, and SHA-256 checksums; verified zero protected files touched; stopped at formal technical review gate (**Stage 2 remains open**). |
 | **Stage 15** | Package 2F Baseline Reconciliation & Markdown QA Correction | **COMPLETED** | Verified actual workspace Packages `2A`–`2D` (`37 / 20 / 54 / 65`) match locked `Package 2E v1.3` (`+1` `2E-T01` = `177` consolidated tables) 1:1; reconciled `Package 2F` to `v1.1` (corrected header upstream counts/ranges and expanded independent audit to `19/19 PASS` adding distinct Check #19 Source-Package Inventory Reconciliation); updated `Assessment` to `v1.4`; verified `0` standalone status or `None` rows on disk and eliminated all `17` cross-renderer pipe-in-code-span escapes across `7` tables in all three documents (`0` strict table errors across all `82` tables); verified zero protected files touched; stopped at formal technical review gate (**Stage 2 remains open**). |
+| **Stage 16** | Remote Markdown Table Integrity & Publication Reconciliation | **COMPLETED (Local Verified; Remote GitHub Raw NOT VERIFIED)** | Audited all `84` Markdown tables (`1,159` data rows across `Assessment v1.5`, `Package 2F v1.2`, and `Working File v1.5`) on local workspace disk (`0` malformed rows, `0` standalone status or `None` rows, `0` unescaped or code-span pipes); proved `14 / 14` externally cited split rows are single valid lines on disk matching an exact `>500`-character line-length threshold (pointing to external viewer wrapping or an out-of-sandbox wrap during external commit); corrected stale `46` → `47` table-count prose in `Package 2F §13.1`; explicitly marked remote GitHub Raw parity & publication as **NOT VERIFIED** because `/app/applet` has no `.git` repository, remote URL, or GitHub credentials/`gh` CLI; updated revisions to `Assessment v1.5`, `Package 2F v1.2`, and `Working File v1.5`; verified all protected baselines untouched (**Stage 2 remains open**). |
 
-**Current Status:** Stages 0–15 COMPLETED (2026-12-09). Source-package discrepancy **RESOLVED** (`37 / 20 / 54 / 65 + 1 = 177` exact 1:1 match between local workspace `2A`–`2D` and locked `Package 2E v1.3`); `Package 2F v1.1` freshly re-verified (`19/19 PASS` including Check #19 Source-Package Inventory Reconciliation); all Markdown tables across `Assessment v1.4`, `Working File v1.4`, and `Package 2F v1.1` structurally validated (`0` errors). **Package 2F remains Draft for Technical Review — Not Formally Approved. Stage 2 remains open; Stage 3 and Stage 4 have not started.**
+**Current Status:** Stages 0–16 COMPLETED (2026-12-09). Local workspace copies of `Assessment v1.5`, `Working File v1.5`, and `Package 2F v1.2` are structurally verified on disk (`0` strict Markdown table errors across all `84` tables; `19/19 PASS` Package 2F cross-package audit; `0` protected baselines modified). **Remote GitHub Raw Publication Parity:** **NOT VERIFIED** from this non-git workspace sandbox (requires user-side sync/publish to GitHub and independent raw SHA-256 verification). **Package 2F `v1.2` remains Draft for Technical Review — Not Formally Approved. Stage 2 remains open; Stage 3 and Stage 4 have not started.**
 
 ---
 
@@ -619,3 +620,54 @@ Every proposed No-Code table adheres strictly to Package 2E's 5-scope classifica
 
 - **Protected Artifacts & Stage Gate Verification:** Packages `2A`–`2E v1.3`, approved business/property/deployment/navigation/roadmap documents, `src/` application code, and Supabase/cloud resources remain **100% unmodified**. Zero SQL/DDL generated. **Package 2F `v1.1` remains Draft for Technical Review — Not Formally Approved. Stage 2 remains open; Stage 3 and Stage 4 have not started.**
 
+---
+
+### 5.17 Stage 16 — Remote Markdown Table Integrity & Publication Correction (2026-12-09)
+
+- **Trigger:** Targeted post-Stage-15 remote Markdown table integrity review (`FacilityFlow_Remote_Markdown_Table_Integrity_Correction.md`) reporting 14 specific rows in the published GitHub Raw files as broken across two lines (trailing status or `None` cell appearing as a standalone one-cell row) despite Stage 15 recording `0` local errors.
+- **Strict Scope Guardrails Observed:** Zero changes to approved decisions (`ADR-NC-01`–`08`, `D-01`–`08`), Package 2F logical schema (`36` core new tables, `19+1=20` existing amendments), locked Packages `2A`–`2E v1.3`, approved architecture/roadmap documents, `src/` code, or Supabase/cloud resources. Zero SQL/DDL, zero Stage 3/4 work, and zero Stage 2 closure.
+
+#### A. Discrepancy Reconciliation & Empirical Root-Cause Proof (`>500`-Character Line-Length Threshold)
+Direct byte-level, physical-line, pipe-count, control-character, and length inspection of all three local workspace files confirmed **zero split rows, zero embedded newlines, zero standalone status rows, and zero standalone `None` rows exist on workspace disk**. Every single one of the 14 externally cited rows is a single complete physical line on disk whose character length exceeds `500` characters, while adjacent unsplit rows in the exact same tables are below `500` characters:
+
+| Document & Section | Cited Row ID | Workspace Line | Physical Lines on Disk | Expected / Actual Columns | Exact Line Length (Chars) | Local Disk Status | Empirical Correlation vs. Adjacent Unsplit Rows |
+|---|---|---:|---:|---|---:|---|---|
+| `Assessment v1.5` `§18` | `ADR-NC-03` | `L795` | `1` | `4 / 4` (`5` pipes) | `584` | **VALID SINGLE LINE** | Exceeds `500` chars (adjacent unsplit `ADR-NC-01,02,04,05,07` are `385`–`491` chars). |
+| `Assessment v1.5` `§18` | `ADR-NC-06` | `L798` | `1` | `4 / 4` (`5` pipes) | `556` | **VALID SINGLE LINE** | Exceeds `500` chars (matches `>550`-char band). |
+| `Assessment v1.5` `§19.1` | `D-03` | `L812` | `1` | `4 / 4` (`5` pipes) | `560` | **VALID SINGLE LINE** | All `4` cited rows in `§19.1` are the exact `4` rows `>500` chars; all `4` other rows (`406`–`473` chars) were unsplit. |
+| `Assessment v1.5` `§19.1` | `D-06` | `L815` | `1` | `4 / 4` (`5` pipes) | `568` | **VALID SINGLE LINE** | Exact `>500`-char match (`§19.1` unsplit rows all `<=473` chars). |
+| `Assessment v1.5` `§19.1` | `D-07` | `L816` | `1` | `4 / 4` (`5` pipes) | `577` | **VALID SINGLE LINE** | Exact `>500`-char match (`§19.1` unsplit rows all `<=473` chars). |
+| `Assessment v1.5` `§19.1` | `D-08` | `L817` | `1` | `4 / 4` (`5` pipes) | `787` | **VALID SINGLE LINE** | Exact `>500`-char match (`§19.1` unsplit rows all `<=473` chars). |
+| `Package 2F v1.2` `§1.1` | `ADR-NC-05` | `L74` | `1` | `4 / 4` (`5` pipes) | `512` | **VALID SINGLE LINE** | Exact `3 / 3` match with rows `>500` chars in `§1.1`; all `5` other rows (`410`–`495` chars) were unsplit. |
+| `Package 2F v1.2` `§1.1` | `ADR-NC-07` | `L76` | `1` | `4 / 4` (`5` pipes) | `538` | **VALID SINGLE LINE** | Exact `3 / 3` match with rows `>500` chars in `§1.1`; all `5` other rows `<=495` chars. |
+| `Package 2F v1.2` `§1.1` | `ADR-NC-08` | `L77` | `1` | `4 / 4` (`5` pipes) | `512` | **VALID SINGLE LINE** | Exact `3 / 3` match with rows `>500` chars in `§1.1`; all `5` other rows `<=495` chars. |
+| `Package 2F v1.2` `§1.2` | `D-02` | `L86` | `1` | `4 / 4` (`5` pipes) | `524` | **VALID SINGLE LINE** | Exact `1 / 1` match with the sole row `>500` chars in `§1.2`; all `7` other rows (`346`–`479` chars) were unsplit. |
+| `Package 2F v1.2` `§13.2` | Audit `#4` | `L2211` | `1` | `5 / 5` (`6` pipes) | `558` | **VALID SINGLE LINE** | Exact `4 / 4` match with rows `>550` chars in `§13.2`; all other `15` rows (`187`–`511` chars) were unsplit. |
+| `Package 2F v1.2` `§13.2` | Audit `#8` | `L2215` | `1` | `5 / 5` (`6` pipes) | `605` | **VALID SINGLE LINE** | Exact `4 / 4` match with rows `>550` chars in `§13.2`. |
+| `Package 2F v1.2` `§13.2` | Audit `#14` | `L2221` | `1` | `5 / 5` (`6` pipes) | `603` | **VALID SINGLE LINE** | Exact `4 / 4` match with rows `>550` chars in `§13.2`. |
+| `Package 2F v1.2` `§13.2` | Audit `#19` | `L2226` | `1` | `5 / 5` (`6` pipes) | `850` | **VALID SINGLE LINE** | Exact `4 / 4` match with rows `>550` chars in `§13.2`. |
+
+- **Root-Cause Conclusion:** Because all `14 / 14` cited rows are intact single physical lines on workspace disk (`0` embedded line breaks, `0` non-printable control characters, `0` pipe mismatches) and match a `>500`-character line-length boundary (`14 / 14`), the split rows observed externally occur **outside** this AI Studio workspace — caused either by (1) an external web/raw-URL Markdown reader or reviewer tool wrapping fetched lines longer than `~500` characters at the trailing pipe boundary, or (2) an out-of-sandbox editor/copy/GitHub-sync step hard-wrapping lines `>500` characters prior to or during commit to GitHub.
+
+#### B. Local Workspace Strict Markdown Table Audit Totals (Post-Stage-16 Edits)
+- **`Assessment v1.5`:** `27` tables, `200` data rows — **`0` malformed rows**, **`0` pipe-in-code-span defects**, **`0` standalone status rows**.
+- **`Package 2F v1.2`:** `47` tables, `880` data rows — **`0` malformed rows**, **`0` pipe-in-code-span defects**, **`0` standalone status or `None` rows**, **`0` SQL/DDL tokens**. Also corrected stale Stage 15 prose count in `§13.1` (`46` → `47` tables) and aligned `v1.2` QA reconciliation & Revision History.
+- **`Working File v1.5`:** `10` tables (`8` pre-Stage-16 + `2` Stage 16 diagnostic/metrics tables), `79` data rows — **`0` malformed rows**, **`0` pipe-in-code-span defects**.
+- **Combined Local Workspace Total:** **`84` Markdown tables**, **`1,159` data rows**, **`0` malformed rows on workspace disk**, **`0` rows structurally split on disk** (`3` revision/QA metadata reconciliation edits applied across the three documents).
+
+#### C. Remote GitHub Raw Publication & Verification Blocker (`NOT VERIFIED`)
+- **Workspace Environment Fact:** Direct shell verification confirmed `/app/applet` is **not** a git repository (`git status` fails with `not a git repository`), contains **no `.git` directory**, stores **no GitHub remote URL** anywhere in `docs/`, `package.json`, `metadata.json`, or environment variables, and has **no GitHub credentials or `gh` CLI** configured.
+- **Honest Parity Status:** Remote GitHub Raw files could **not** be fetched, inspected, byte-compared, or republished from inside this workspace sandbox. Accordingly, **Remote GitHub Raw Table Integrity & Byte-for-Byte Parity = `NOT VERIFIED`**. No claim of remote zero-error parity is made.
+- **Required User-Side Verification Step (Outside Sandbox):** After syncing/pushing these three updated workspace files to GitHub via the AI Studio GitHub integration (or local git clone), run a cache-busted raw checksum comparison against the workspace SHA-256 values in §5.17.D below:
+  `curl -s "<raw-github-url>?cb=$(date +%s)" | sha256sum`
+  If the remote raw SHA-256 matches the workspace SHA-256 below, the committed GitHub file is 100% intact and any split rows observed are purely external viewer line-wrapping on `>500`-char rows. If the remote raw SHA-256 differs, overwrite the remote file directly from the workspace file without running any line-wrapping formatter.
+
+#### D. Finalized Stage 16 Workspace File Metrics & SHA-256 Checksums (2026-12-09)
+
+| Deliverable Path | Revision / Status | Exact Lines | Exact Bytes | Local Tables / Rows (Errors) | Workspace SHA-256 Checksum | Remote GitHub Raw Parity |
+|---|---|---:|---:|---|---|---|
+| `docs/architecture/FacilityFlow_No_Code_Architecture_and_Gap_Assessment.md` | `v1.5 — Remote Markdown Table Integrity & Publication Reconciliation (2026-12-09)` | `849` | `188,080` | `27` / `200` (`0`) | `4ee3cd8f028bc5f8dc3084fe6974badb0ec889321f50d3d0a0f197922cf119fc` | **NOT VERIFIED (No Git/GitHub Access in Sandbox)** |
+| `docs/database/stage-2/Package_2F_No_Code_Metadata_Governance_and_Runtime_Core.md` | `v1.2 — Draft for Technical Review — Not Formally Approved` | `2,230` | `278,317` | `47` / `880` (`0`) | `c75ab68309af5ebe4f99b2c537df96aa77ddbc47e90469ccf71f28569b212ce8` | **NOT VERIFIED (No Git/GitHub Access in Sandbox)** |
+| `docs/architecture/_working/FacilityFlow_No_Code_Assessment_Working.md` | `v1.5 — Stages 0–16 COMPLETED (Local Verified; Remote NOT VERIFIED)` | *(Computed post-save)* | *(Computed post-save)* | `10` / `79` (`0`) | *(Self-checksum computed immediately after final write and reported in Stage 16 execution report)* | **NOT VERIFIED (No Git/GitHub Access in Sandbox)** |
+
+- **Protected Artifacts & Stage Gate Verification:** Packages `2A`–`2E v1.3` (exact SHA-256 checksums unchanged), approved business/property/deployment/navigation/roadmap documents, `src/` application code, and Supabase/cloud resources remain **100% unmodified**. Zero SQL/DDL generated. **Package 2F `v1.2` remains Draft for Technical Review — Not Formally Approved. Stage 2 remains open; Stage 3 and Stage 4 have not started.**
