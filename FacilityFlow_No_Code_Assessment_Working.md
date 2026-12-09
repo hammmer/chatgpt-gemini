@@ -1,9 +1,11 @@
 # FacilityFlow No-Code Architecture & Gap Assessment — Persistent Working File
 
 **Working File Path:** `docs/architecture/_working/FacilityFlow_No_Code_Assessment_Working.md`  
-**Final Target Deliverable:** `docs/architecture/FacilityFlow_No_Code_Architecture_and_Gap_Assessment.md`  
-**Date Initiated:** 2026-12-08  
-**Mode:** Read-Only Architecture & Gap Assessment (Zero code, database, or protected-document modifications)  
+**Final Assessment Deliverable:** `docs/architecture/FacilityFlow_No_Code_Architecture_and_Gap_Assessment.md`  
+**Package 2F Logical Schema Addendum:** `docs/database/stage-2/Package_2F_No_Code_Metadata_Governance_and_Runtime_Core.md` *(Draft for Technical Review — Not Formally Approved)*  
+**Current Revision:** `v1.3 — Decision Ratification and Package 2F Authoring (2026-12-09)`  
+**Date Initiated:** 2026-12-08 *(Last Updated: 2026-12-09)*  
+**Mode:** Decision Ratification, Document Synchronization & Package 2F Logical Schema Authoring *(Zero modifications to Packages 2A–2E v1.3, application code, approved architecture/roadmap baselines, or Supabase/cloud resources; zero SQL/DDL, RLS policies, or Stage 3/4 execution)*  
 
 ---
 
@@ -22,8 +24,12 @@
 | **Stage 8** | Targeted Correction Pass, Workspace Recovery & Cross-Document Synchronization | **COMPLETED** | Revalidated Package 2A–2D unique indexes verbatim; reconciled Package 2F table counts (`36` core + optional G8/O-2/O-3; `14` pre-Stage-9 core existing + `5` optional); redesigned `custom_entity_relationships` with declarative typed composite FKs + optional trigger-guarded overflow (D-07); reconciled Package 2B inspection scope; qualified portability claims; synchronized Working File with Final Assessment v1.1 after workspace recovery. |
 | **Stage 9** | Final Hybrid Scope, FK Dependency & Scope-Guard Completeness Reconciliation | **COMPLETED** | Reinspected Package 2D Hybrid Target FK Convention & scanned all 177 tables across Packages 2A–2E v1.3; verified promoting `approval_policies` (`2D-T51`), child `approval_steps` (`2D-T52`), and `custom_field_definitions` (`2D-T56`) to `Hybrid` impacts exactly **8 inbound FKs across 7 referencing tables** (including second-order cascade `service_request_approvals.approval_step_id` `2C-T35`); reconciled core existing-table amendments to **`19` distinct core tables** under recommended Hybrid promotion (`D-08` Option A; `+5` net-new: `2C-T10`, `2C-T31`, `2C-T35`, `2D-T13`, `2D-T53`) vs. **`14` distinct core tables** under Account-Scoped alternative (`D-08` Option B), keeping `5` optional/conditional tables separate; completed Hybrid Scope-Guard completeness pass on `approval_steps` (`2D-T52`) distinguishing the 8 inbound FK conversions from 2 upgraded null-safe outbound Hybrid guards (`workflow_definition_id`, `approver_role_id`) and 2 new escalation Hybrid FKs/guards (`escalate_to_role_id`, `notification_template_id` [`2F-G7`, `Hybrid`], `ON DELETE RESTRICT`), preserving platform approver `CHECK`s. |
 | **Stage 10** | Final Financial Precision & Document Synchronization Correction (`2A-T10`) | **COMPLETED** | Aligned `user_role_assignments` (`2A-T10`, Core Amendment #4) with FacilityFlow's established `Package 2E` `MC-02 Option A`, `MC-03`, and `MC-01` financial precision & currency-register decisions: upgrade existing `approval_limit NUMERIC(18,2)` to **`NUMERIC(22,6)`** (preserving 16 integer digits + 6 decimal places; explicitly prohibiting `NUMERIC(20,6)` to avoid integer capacity reduction), add `approval_limit_currency_code CHAR(3)` with `FK → iso_currencies(currency_code) ON DELETE RESTRICT` (`2E-T01`), add `CHECK (approval_limit IS NULL OR approval_limit_currency_code IS NOT NULL)`, enforce zero hardcoded `'USD'` default, and preserve `account_id` isolation & all existing assignment relationships. Zero changes to table counts (`19` core existing Option A / `14` Option B; `5` optional existing; `36` Package 2F core new) or Hybrid scope-guard corrections. |
+| **Stage 11** | Decision Ratification and Decision Register Synchronization | **COMPLETED** | Recorded user-authorized design baseline decisions (`ADR-NC-01`–`ADR-NC-08` and `D-01`–`D-08`, all Option A selected, 2026-12-09) across both No-Code assessment documents (`v1.3`), locking exact Package 2F baseline (`36` core new tables; `19` core + `1` selected `D-06` = `20` distinct existing tables affected; `O-1`/`O-2`/`O-3` and 4 optional existing amendments explicitly deferred). |
+| **Stage 12** | Package 2F Logical Schema Authoring | **COMPLETED** | Authored standalone `docs/database/stage-2/Package_2F_No_Code_Metadata_Governance_and_Runtime_Core.md` (`Draft for Technical Review — Not Formally Approved`) with complete 18-point logical table specifications for all 36 core new tables (`2F-T01`–`2F-T36`), architectural integrity rules (§10), traceable 19+1=20 existing-table amendment register (§11), and two-phase acyclic DAG creation ordering (§12). Zero SQL/DDL. |
+| **Stage 13** | Package 2F Cross-Package Reconciliation and Quality Audit | **COMPLETED** | Executed independent 18-point cross-package audit against workspace Packages 2A–2E v1.3 (`177` tables) and Assessment `v1.3`; caught and resolved 4 cross-reference/prose alignment items (`ADR-NC-05`..`08` & `D-04`/`D-05` alignment, `§11.4` pointer, prose DDL token removal, portability qualification); recorded complete 18/18 `PASS` register in Package 2F §13. |
+| **Stage 14** | Final Document Synchronization and Review Handoff | **COMPLETED** | Completed full disk read-back and cross-document synchronization verification across Assessment (`v1.3`), Working File (`v1.3`), and Package 2F (`v1.0 — Draft for Technical Review`); recorded exact line counts, byte sizes, and SHA-256 checksums; verified zero protected files touched; stopped at formal technical review gate (**Stage 2 remains open**). |
 
-**Final Status:** Final Financial Precision & Document Synchronization Correction (`v1.2`) complete (2026-12-09). Both assessment documents read back completely, verified cross-document consistent, and SHA-256 checksummed for GitHub comparison; stopped and awaiting stakeholder review and explicit approval. Working file retained per instructions.
+**Current Status:** Stages 0–14 COMPLETED (2026-12-09). `ADR-NC-01`–`ADR-NC-08` and `D-01`–`D-08` (all Option A) ratified across all three documents; standalone **Package 2F** drafted, independently audited (`18/18 PASS`), and submitted for user technical review (**Not Formally Approved**). **Stage 2 remains open; Stage 3 and Stage 4 have not started.**
 
 ---
 
@@ -330,15 +336,15 @@ Every proposed No-Code table adheres strictly to Package 2E's 5-scope classifica
   16. `NC-GAP-16`: Role-, Scope- & Feature-Flag-Aware Navigation & RecordLink Implementation (`Missing` in `src/`, designed in Navigation Architecture §9).
 - **Medium Priority (2 Gaps):**
   17. `NC-GAP-17`: Governed Dashboard, KPI Formula & Semantic Report Builder Upgrade (`Partially Supported` in `2C-T02..T07`, `2D-T42..T44`, and `localStorage` prototype widgets; `metric_definitions` already revision-aware, whereas `dashboard_profiles` and `report_definitions` block in-table Draft/Active coexistence).
-  18. `NC-GAP-18`: Legacy `"tenant"` Copy Cleanup & Personal Preferences Table Alignment (`Partially Supported` — 3 legacy strings in `src/` + Theme Gallery personal preferences persistence pending Decision D-06).
+  18. `NC-GAP-18`: Legacy `"tenant"` Copy Cleanup & Personal Preferences Table Alignment (`Partially Supported` — 3 legacy strings in `src/` + Theme Gallery personal preferences persistence ratified under Decision `D-06` Option A via `account_memberships.preferences_json` on `2A-T09`, 2026-12-09).
 
-#### 2. Roadmap & Milestone Impact Summary *(Recommendation — Does NOT Modify Approved Roadmap)*
+#### 2. Roadmap & Milestone Impact Summary *(Approved Design Baseline `ADR-NC-07` / `D-04` Option A — Does NOT Modify Approved Roadmap)*
 - **Core Diagnosis:** The approved 10-milestone roadmap (`docs/FacilityFlow_Development_Roadmap.md`) correctly puts full Module 14 Administration UI in Milestone 10, **but** building operational Modules 02–13 across Milestones 2–9 as hardcoded static forms/tables would force an expensive platform-wide rewrite in M10.
-- **Recommended Phased Strategy (Requires Formal Approval):**
-  - **Pre-M2 Gate (Stage 2 Database Addendum + Stage 3 RLS):** Approve **Package 2E No-Code Schema Addendum (Package 2F / 2E-Addendum)** covering Metadata Control Plane, Granular Permissions, Template Lineage, Forms/Layouts/Rules/Automations/Custom Entities/Templates before closing Stage 2.
+- **Authorized Phased Strategy (`ADR-NC-07` & `D-04` Option A, 2026-12-09):**
+  - **Pre-M2 Gate (Stage 2 Database Addendum + Stage 3 RLS):** Review and formally approve **Package 2F — No-Code Metadata, Governance & Runtime Core** covering Metadata Control Plane, Granular Permissions, Template Lineage, Forms/Layouts/Rules/Automations/Custom Entities/Templates before closing Stage 2.
   - **Milestone 2 (No-Code Platform Foundations — Embedded in Core Platform Build):** Deliver the server-side Policy Decision Point (PDP + Field Masking + RLS integration), Metadata Release Loader & Cache, Safe AST Expression Evaluator, `DynamicFormRenderer`, `DynamicListViewEngine` (`saved_views`), `DynamicPageLayoutRenderer`, `NavigationResolver`/`RouteGuard`/`<RecordLink>`, and Portable PostgreSQL Job Queue/Outbox. Seed platform defaults (`Layer 0`) for M02–M03.
   - **Milestones 3–9 (Metadata-First Module Delivery):** Every operational module (Assets, Maintenance, Inspections, Inventory, Procurement, Vendors/Contracts, Workplace, Projects, Safety, Energy, Reports) registers its core entity metadata, forms, lists, fields, workflows, and permissions into the No-Code metadata layer instead of hardcoding static UI/validation logic — automatically gaining custom fields, custom layouts, field-level permissions, and workflows with zero rework!
-  - **Milestone 10 (Module 14 Full No-Code Studio UI & Enterprise Governance):** Deliver the complete visual No-Code Studio authoring workspaces under Module 14 (Form/Page/Workflow/Rule/Automation/Custom-Entity/Template Builders, Permissions Studio + Simulator, Release Hub + Preview + Sandbox + Dual-Control Approval + Rollback, Template Upgrade 3-Way Diff Wizard, and Portable Export/Import Manager). *(Note: Optionally expose a "Basic Access & Custom Fields Admin" slice earlier in M2/M3 if early pilot accounts require self-service before M10 — requires stakeholder decision.)*
+  - **Milestone 10 (Module 14 Full No-Code Studio UI & Enterprise Governance):** Deliver the complete visual No-Code Studio authoring workspaces under Module 14 (Form/Page/Workflow/Rule/Automation/Custom-Entity/Template Builders, Permissions Studio + Simulator, Release Hub + Preview + Sandbox + Dual-Control Approval + Rollback, Template Upgrade 3-Way Diff Wizard, and Portable Export/Import Manager). *(Per ratified `D-04` Option A, 2026-12-09: basic visual Users/Roles/Permissions `4.14.2` MVP and Custom Fields `4.14.6` MVP are brought forward into M2/M3 without modifying the approved roadmap document.)*
 
 #### 3. Acceptance Scenarios Inventory (14 Practical Scenarios — Detailed in Final Report §17)
 - Covers **all 12 mandatory scenarios** from Prompt §6.3 verbatim plus **2 additional critical enterprise scenarios**:
@@ -359,31 +365,27 @@ Every proposed No-Code table adheres strictly to Package 2E's 5-scope classifica
 
 #### 4. Stage 2 Database Closure Verdict & Reconciled Package 2F Addendum Inventory (`Package 2E v1.3`)
 - **Clear Verdict:** **Package 2E v1.3 (177 tables) CANNOT support the complete No-Code requirement without a controlled Stage 2 Database Addendum (`Package 2F — No-Code Metadata, Governance & Runtime Core`).** None of Packages 2A–2E are broken or require rewrite; all 177 tables remain intact and valid.
-- **Exact Reconciled Proposed New-Table Count (Final Report §11.3):**
-  - **Recommended Core Baseline (Groups G1–G7): Exactly `36` Proposed New Tables** (`10 + 3 + 6 + 5 + 4 + 6 + 2 = 36`; Scope totals: `Global: 3`, `Hybrid: 12`, `Account-Scoped: 19`, `Append-Only: 2`).
-  - **Separately Listed Optional / Decision-Gated Proposed New Tables:**
-    - `O-1` (Group G8 — Control-Plane): `account_nocode_entitlements` (`+1` → **`37` tables** if included).
-    - `O-2` (Decision D-03 Option A): `custom_field_record_projections` (`+1` → **`38` tables** with O-1 if dedicated JSONB cache table selected over indexed view).
-    - `O-3` (Decision D-06 Option B): `user_preferences` (`+1` only if chosen over `account_memberships.preferences_json`; recommended `0`).
-  - **Documented Alternative Table Counts:**
-    - *Compact Consolidation Alternative:* `30` core tables (`-6` delta; `31` with G8) — collapses 6 relational tables into parent JSONB/overloaded tables (not recommended due to loss of FK/query integrity).
-    - *Per-Builder Version Tables Expansion (Decision D-02 Option B):* `44–46` core tables (`+8` to `+10` delta) — replaces unified `config_artifact_versions` with per-builder `*_versions` tables.
-- **Exact Reconciled Distinct Existing Stage 2 Tables Requiring Amendments (Final Report §11.2 & §11.2.1):**
-  - **`19` Distinct Core Existing Stage 2 Tables (Under Recommended Hybrid Promotion — Decision `D-08` Option A):**
-    - *Original `14` Core Existing Tables:* `account_configurations` (`2A-T02`), `roles` (`2A-T05`), `role_permissions` (`2A-T06`), `user_role_assignments` (`2A-T10` — *`portfolio_id`/`organisation_id` FKs + `approval_limit NUMERIC(22,6)` per `MC-02 Option A` + `approval_limit_currency_code CHAR(3) → iso_currencies(currency_code) ON DELETE RESTRICT` + non-null `CHECK`, zero `'USD'` default*), `dashboard_profiles` (`2C-T02`), `metric_definitions` (`2C-T04`), `saved_views` (`2C-T06`), `report_definitions` (`2D-T42`), `workflow_definitions` (`2D-T48` — *existing revision-aware indexes preserved*), `workflow_runs` (`2D-T49`), `approval_policies` (`2D-T51` — *Hybrid promotion preserving `policy_revision` coexistence*), `approval_steps` (`2D-T52` — *Hybrid child promotion + parent-scope parity trigger + null-safe outbound/escalation Hybrid guards + escalation targets*), `custom_field_definitions` (`2D-T56` — *Hybrid promotion keeping `id` stable as logical anchor*), `custom_field_values` (`2D-T57` — *Hybrid single-column FK + Stage 4 Scope-Guard Trigger keeping `account_id NOT NULL` & `ux_custom_field_values_active` intact*).
-    - *`5` Net-New Core Existing Tables Added by Stage 9 Hybrid FK Cascade Reconciliation:* `reservations` (`2C-T10`, 2E Forward FK `#27` → `approval_policies`), `service_catalogue_items` (`2C-T31`, 2E Forward FK `#37` → `approval_policies`), `service_request_approvals` (`2C-T35`, 2E Forward FK `#38` → `approval_steps` — *second-order cascade from Hybrid `2D-T52`*), `purchase_requisitions` (`2D-T13` → `approval_policies`), `approval_decisions` (`2D-T53` → `approval_policies` & `approval_steps`). *(Together with already-counted `2D-T52` and `2D-T57`, this covers all **8 converted FKs across 7 referencing tables**.)*
-  - *Alternative Count Under Account-Scoped Option (Decision `D-08` Option B):* **`14` Distinct Core Existing Stage 2 Tables** (retaining `2D-T51`, `2D-T52`, and `2D-T56` as `Account-Scoped`, zero inbound FK conversions, zero new inbound Hybrid Scope-Guard Triggers — retaining `2D-T52`'s outbound/escalation Hybrid guards — delivering platform templates by cloning from `config_template_packs` into account rows).
-  - **`5` Distinct Optional / Conditional Existing Stage 2 Tables (Unchanged — Kept Separate):** `account_memberships` (`2A-T09`, conditional on D-06 Option A), `collaboration_grant_scopes` (`2A-T36`, optional custom-entity/FLS scope), `property_location_lookups` (`2B-T01`), `operational_core_lookups` (`2C-T01`), `enterprise_module_lookups` (`2D-T01`) (optional lookup template lineage).
-- **Outstanding Decisions Requiring Formal Stakeholder Approval (`D-01`–`D-08`, plus `ADR-NC-01`–`ADR-NC-08`, Final Report §19.1):**
-  - `D-01`: Stage 2 closure sequencing (approve Package 2F + `19` core existing-table amendments [`D-08` Option A] or `14` [`D-08` Option B] before Stage 2 closure vs. post-closure migration).
-  - `D-02`: Artifact versioning pattern (unified `config_artifact_versions` [`36` core] vs. per-builder `*_versions` [`44–46` core]).
-  - `D-03`: Core custom-field read optimization (retain `2D-T57` + optional `custom_field_record_projections` [O-2] vs. JSONB columns on 25+ core tables).
-  - `D-04`: Early M2/M3 Admin MVP slice (`4.14.2` / `4.14.6`) vs. all Studio UI in M10.
-  - `D-05`: Default configuration approval policy (`dual_control_high_risk` vs. `single_admin`).
-  - `D-06`: Personal theme preferences storage (`account_memberships.preferences_json` on `2A-T09` vs. optional `user_preferences` [O-3]).
-  - `D-07`: `custom_entity_relationships` target scope (9 declarative typed composite FKs + XOR `CHECK` ONLY vs. adding an optional Stage 4 trigger-guarded polymorphic overflow branch for secondary core tables).
-  - `D-08`: Scope Strategy for `approval_policies` (`2D-T51`), `approval_steps` (`2D-T52`), and `custom_field_definitions` (`2D-T56`) — **Option A (Recommended):** Promote all three to `Hybrid` per Package 2D's Hybrid Target FK Convention (`8` inbound FK conversions across `7` referencing tables + `2` upgraded null-safe outbound guards and `2` new escalation Hybrid guards on `2D-T52`, `19` core existing-table amendments) vs. **Option B (Conservative Alternative):** Keep all three `Account-Scoped`, clone platform templates via `config_template_packs`, zero inbound FK conversions (`14` core existing-table amendments, retaining `2D-T52`'s outbound/escalation Hybrid guards).
-- **Zero SQL/DDL generated and zero changes made to Packages 2A–2E during this assessment.**
+- **Exact Reconciled Proposed New-Table Count (Final Report §11.3 — Ratified 2026-12-09):**
+  - **Approved Initial Core Baseline (Groups G1–G7): Exactly `36` Proposed New Tables** (`10 + 3 + 6 + 5 + 4 + 6 + 2 = 36`; Scope totals: `Global: 3`, `Hybrid: 12`, `Account-Scoped: 19`, `Append-Only: 2`).
+  - **Explicitly Deferred / Not-Selected Optional New Tables (Excluded from Initial 36-Table Package 2F Baseline):**
+    - `O-1` (Group G8 — Control-Plane): `account_nocode_entitlements` — **Deferred** (excluded from initial baseline).
+    - `O-2` (Decision D-03 Option A): `custom_field_record_projections` — **Deferred** (excluded from initial baseline; reconsider only if measured requirements later justify it).
+    - `O-3` (Decision D-06 Option B): `user_preferences` — **Not Selected** (`D-06` Option A `account_memberships.preferences_json` is used).
+  - **Historical Alternative Table Counts Evaluated (Not Selected):**
+    - *Compact Consolidation Alternative:* `30` core tables (`-6` delta) — rejected due to loss of FK/query integrity.
+    - *Per-Builder Version Tables Expansion (`D-02` Option B):* `44–46` core tables (`+8` to `+10` delta) — not selected (`D-02` Option A unified `config_artifact_versions` approved).
+- **Exact Reconciled Distinct Existing Stage 2 Tables Requiring Amendments (Final Report §11.2 & §11.2.1 — Ratified 2026-12-09):**
+  - **Approved Total Existing Tables Affected: `19` Core Amendments (`D-08` Option A) + `1` Selected Conditional Amendment (`D-06` Option A) = `20` Distinct Existing Stage 2 Tables Affected:**
+    - *Core Existing Tables (`19` Distinct Tables under `D-08` Option A):*
+      - *Original `14` Core Existing Tables:* `account_configurations` (`2A-T02`), `roles` (`2A-T05`), `role_permissions` (`2A-T06`), `user_role_assignments` (`2A-T10` — *`portfolio_id`/`organisation_id` FKs + `approval_limit NUMERIC(22,6)` per `MC-02 Option A` + `approval_limit_currency_code CHAR(3) → iso_currencies(currency_code) ON DELETE RESTRICT` + non-null `CHECK`, zero `'USD'` default*), `dashboard_profiles` (`2C-T02`), `metric_definitions` (`2C-T04`), `saved_views` (`2C-T06`), `report_definitions` (`2D-T42`), `workflow_definitions` (`2D-T48` — *existing revision-aware indexes preserved*), `workflow_runs` (`2D-T49`), `approval_policies` (`2D-T51` — *Hybrid promotion preserving `policy_revision` coexistence*), `approval_steps` (`2D-T52` — *Hybrid child promotion + parent-scope parity trigger + null-safe outbound/escalation Hybrid guards + escalation targets*), `custom_field_definitions` (`2D-T56` — *Hybrid promotion keeping `id` stable as logical anchor*), `custom_field_values` (`2D-T57` — *Hybrid single-column FK + Stage 4 Scope-Guard Trigger keeping `account_id NOT NULL` & `ux_custom_field_values_active` intact*).
+      - *`5` Net-New Core Existing Tables Added by Stage 9 Hybrid FK Cascade Reconciliation:* `reservations` (`2C-T10`, 2E Forward FK `#27` → `approval_policies`), `service_catalogue_items` (`2C-T31`, 2E Forward FK `#37` → `approval_policies`), `service_request_approvals` (`2C-T35`, 2E Forward FK `#38` → `approval_steps` — *second-order cascade from Hybrid `2D-T52`*), `purchase_requisitions` (`2D-T13` → `approval_policies`), `approval_decisions` (`2D-T53` → `approval_policies` & `approval_steps`). *(Together with already-counted `2D-T52` and `2D-T57`, this covers all **8 converted FKs across 7 referencing tables**.)*
+    - *Selected Conditional Amendment (`1` Additional Table Activated by `D-06` Option A):* `account_memberships` (`2A-T09` — add `preferences_json JSONB` for account-scoped personal appearance/theme preferences).
+  - *Historical Non-Selected Alternative (`D-08` Option B):* `14` Distinct Core Existing Stage 2 Tables (pure Account-Scoped retention + pack cloning) — **Not Selected**.
+  - **`4` Remaining Optional Existing Stage 2 Table Amendments (Explicitly Deferred — Excluded from the 20-Table Amendment Scope):** `collaboration_grant_scopes` (`2A-T36`), `property_location_lookups` (`2B-T01`), `operational_core_lookups` (`2C-T01`), `enterprise_module_lookups` (`2D-T01`).
+- **Ratified Design Decisions (`ADR-NC-01`–`ADR-NC-08` and `D-01`–`D-08`, Final Report §§18–19.1 — All Option A Selected):**
+  - `ADR-NC-01` through `ADR-NC-08`: **Approved for FacilityFlow design baseline — user-authorized direction, 9 December 2026.**
+  - `D-01` through `D-08`: **Option A selected — Approved for design baseline by user direction on 2026-12-09.** *(See §5.12 below for the full ratified register. Note: Package 2F itself is drafted for technical review and is NOT yet formally approved; Stage 2 remains open.)*
+- **Zero SQL/DDL generated and zero changes made to Packages 2A–2E.**
 
 ---
 
@@ -462,3 +464,103 @@ Every proposed No-Code table adheres strictly to Package 2E's 5-scope classifica
   - **Package 2F Core New Tables:** Remains exactly **`36`** core baseline tables (Groups G1–G7) + optional `O-1`/`O-2`/`O-3`.
   - **Hybrid Scope-Guard Corrections (`Stage 9`):** 100% preserved intact (`approval_steps` `2D-T52` 3-category Stage 4 trigger specification, null-safe predicate `target.account_id IS NULL OR target.account_id IS NOT DISTINCT FROM NEW.account_id`, parent-scope parity on `approval_policy_id`, escalation FKs `escalate_to_role_id`/`notification_template_id`, and platform approver `CHECK`s).
 - **Stage 10 Completion Status:** **COMPLETED (2026-12-09).** Both assessment documents read back completely, cross-checked for full synchronization and zero obsolete wording, SHA-256 checksummed for external GitHub publication comparison, and confirmed zero protected files were modified. Stopped and waiting for stakeholder review.
+
+---
+
+### 5.12 Stage 11 — Decision Ratification and Decision Register Synchronization (COMPLETED — 2026-12-09)
+
+- **Authorization & Phase Scope:** On 2026-12-09, the user authorized the architectural recommendations (`ADR-NC-01`–`ADR-NC-08`) and selected **Option A** across all eight design decisions (`D-01`–`D-08`) as the FacilityFlow design baseline, and directed authoring of standalone logical database addendum **Package 2F** (`docs/database/stage-2/Package_2F_No_Code_Metadata_Governance_and_Runtime_Core.md`) for technical review.
+- **Governance Precision Rule:** These decisions are recorded strictly as **user-authorized design baseline directions** (never claiming external board/executive approval, database implementation, deployment testing, or formal Package 2F approval). Stage 2 remains **OPEN**; Package 2F stops at **Draft for Technical Review — Not Formally Approved**.
+
+#### A. Ratified Architectural Decisions (`ADR-NC-01`–`ADR-NC-08`)
+*Status for all 8 ADRs:* **Approved for FacilityFlow design baseline — user-authorized direction, 9 December 2026.**
+
+| ADR ID | Approved Design Direction | Preserved Safeguards & Scope |
+|---|---|---|
+| **ADR-NC-01** | No-Code Studio remains strictly inside Module 14 — Administration & Integrations (`/app/admin/studio/*`). No 15th module. | Integrated with `4.14.1`–`4.14.7`; custom entities mount under existing Modules 01–14. |
+| **ADR-NC-02** | Adopt the unified immutable Configuration Publishing and Release Control Plane: `config_change_sets` → `config_releases` → `account_active_config_releases`. | Unpublished drafts never affect live production; atomic publish; forward-recovery rollback never mutates operational data; in-flight runs stay version-pinned. |
+| **ADR-NC-03** | Adopt the hybrid storage architecture: relational operational core (177 tables), governed JSONB/indexed custom fields and custom entities, and declarative typed-FK XOR relationships. No runtime DDL. | Zero runtime `CREATE TABLE`/`ALTER TABLE`; 9 declarative typed nullable composite FKs + single-target XOR `CHECK` (`ON DELETE RESTRICT`); no polymorphic overflow branch. |
+| **ADR-NC-04** | Adopt a safe typed AST expression DSL and logic-less templates. No `eval`, arbitrary JavaScript execution, or raw SQL in user-configurable logic. | Pure loop-free bounded-depth AST; auto-escaping logic-less templates preventing XSS/SSTI; SSRF private-IP blocklists on outbound webhooks. |
+| **ADR-NC-05** | Adopt the six-layer server-side permission architecture, including Node/TypeScript Policy Decision Point (PDP), field-level security (FLS), PostgreSQL RLS, and Separation of Duties (SoD). | UI hiding is UX convenience only, never security; server-side projection/write stripping + Stage 3 RLS + `2A-T10` financial precision & hierarchy FKs. |
+| **ADR-NC-06** | Adopt PostgreSQL transactional outbox (`execution_job_queue`) and portable Node.js/TypeScript workers for asynchronous execution across all three deployment models. | Avoids Supabase-Edge-only lock-in; idempotency keys, retries, timeouts, dead-letter queue, causation-depth loop guards (design target requiring cross-model validation). |
+| **ADR-NC-07** | Introduce No-Code Platform Runtime Foundations in Milestone 2 and complete Package 2F before closing Stage 2. | Prevents M10 retrofitting across M02–M13; Stage 3 RLS & Stage 4 physical DDL cover complete approved schema in one pass; does not alter approved roadmap file. |
+| **ADR-NC-08** | Adopt four-layer multi-tenant configuration inheritance, explicit `override_mode` (`inherit`, `extend`, `override`, `detached`), and signed `.ffconfig` portability bundles. | Non-destructive platform template upgrades with 3-way opt-in diff; zero operational data/PII/secrets in export bundles; mandatory Draft landing on import (design target requiring cross-model validation). |
+
+#### B. Ratified Design Decisions (`D-01`–`D-08` — All Option A Selected)
+*Status for all 8 Decisions:* **Approved for design baseline by user direction on 2026-12-09.**
+
+| Decision ID | Selected Option | Approved Scope & Exact Constraints |
+|---|---|---|
+| **D-01** | **Option A** | Keep Stage 2 open; author and review Package 2F before formal Stage 2 closure so Stage 3 RLS and Stage 4 physical DDL cover the complete approved schema. |
+| **D-02** | **Option A** | Use unified `config_artifact_versions` for immutable published snapshots + normalized typed registry/header tables per builder; retain stable logical UUID anchors; do NOT create per-builder `*_versions` tables. |
+| **D-03** | **Option A** | Retain `custom_field_definitions` (`2D-T56`) and `custom_field_values` (`2D-T57`) with typed value columns and selective B-tree indexes; **defer `O-2` (`custom_field_record_projections`)** out of the 36-table Package 2F baseline; do NOT add `custom_attributes` JSONB across 25+ core tables. |
+| **D-04** | **Option A** | Bring forward basic visual Users/Roles/Permissions (`4.14.2` MVP) and Custom Fields (`4.14.6` MVP) into Milestone 2/3; retain complete No-Code Studio & Release Hub in Milestone 10; do NOT silently alter the approved 10-milestone roadmap file. |
+| **D-05** | **Option A** | Default `dual_control_high_risk` policy for high-risk configuration changes, configurable per FacilityFlow Account in `account_configurations` (`2A-T02`). |
+| **D-06** | **Option A** | Add `preferences_json JSONB` to existing `account_memberships` (`2A-T09`) for account-scoped personal appearance/theme preferences; do NOT create `O-3` (`user_preferences`); transparently counted as **19 core + 1 selected D-06 conditional amendment = 20 distinct existing tables affected**. |
+| **D-07** | **Option A** | Restrict `custom_entity_relationships` strictly to the **9 typed nullable composite-FK target anchors** (`custom_entity_records`, `sites`, `location_nodes`, `assets`, `work_orders`, `organisations`, `contracts`, `projects`, `inspections`) with `ON DELETE RESTRICT` + exact single-target XOR `CHECK`; exclude optional polymorphic overflow branch. |
+| **D-08** | **Option A** | Promote `approval_policies` (`2D-T51`), `approval_steps` (`2D-T52`), and `custom_field_definitions` (`2D-T56`) to native `Hybrid` scope with full Hybrid FK dependency & scope-guard reconciliation (`8` inbound FK conversions across `7` tables incl. second-order `2C-T35`, `2` upgraded null-safe outbound guards + `2` new escalation Hybrid FKs/guards on `2D-T52`, parent-scope parity, platform approver `CHECK`s, `ON DELETE RESTRICT`, preserved append-only & same-policy rules); **`19` distinct core existing-table amendments**. |
+
+#### C. Explicitly Deferred / Not-Selected Optional Scope (Excluded from Initial Package 2F Baseline)
+- **Deferred Optional New Tables (NOT in the 36-table core baseline):** `O-1` (`account_nocode_entitlements` — Deferred), `O-2` (`custom_field_record_projections` — Deferred under D-03 Option A), `O-3` (`user_preferences` — Not selected; D-06 Option A used).
+- **Deferred Optional Existing-Table Amendments (NOT in the 19+1 = 20-table amendment scope):** `collaboration_grant_scopes` (`2A-T36`), `property_location_lookups` (`2B-T01`), `operational_core_lookups` (`2C-T01`), `enterprise_module_lookups` (`2D-T01`).
+- **Stage 11 Completion Status:** **COMPLETED (2026-12-09).** `docs/architecture/FacilityFlow_No_Code_Architecture_and_Gap_Assessment.md` synchronized to `v1.3 — Decision Ratification and Package 2F Authoring (2026-12-09)` across header, revision history, executive summary, methodology, §§4–13, §15 Gap Register, §16 Roadmap Impact, §17 Acceptance Scenarios, §18 ADRs, §19 Decision Register, and §20 Stage 2 Closure & Next Steps.
+
+---
+
+### 5.13 Stage 12 — Package 2F Logical Schema Authoring (COMPLETED — 2026-12-09)
+
+- **Deliverable Created:** `docs/database/stage-2/Package_2F_No_Code_Metadata_Governance_and_Runtime_Core.md`
+- **Document Title:** **FacilityFlow — Package 2F: No-Code Metadata, Governance & Runtime Core**
+- **Status:** **Draft for Technical Review — Not Formally Approved.**
+- **Authoring Scope Completed (Zero SQL/DDL, Zero Stage 3 RLS Policies, Zero Stage 4 Trigger SQL):**
+  1. **Exact 36-Table Core Baseline (`2F-T01`–`2F-T36`):** Full 18-point logical table specifications matching Packages 2A–2E conventions across all 7 domain groups:
+     - **G1 (`2F-T01`–`2F-T10`, 10 tables):** `config_schema_compatibility`, `config_change_sets`, `config_artifact_versions`, `config_releases`, `config_release_items`, `config_dependencies`, `config_validation_runs`, `config_approvals`, `account_active_config_releases`, `config_release_events` *(Append-Only)*.
+     - **G2 (`2F-T11`–`2F-T13`, 3 tables):** `config_template_packs`, `config_template_pack_items`, `config_transfer_jobs`.
+     - **G3 (`2F-T14`–`2F-T19`, 6 tables):** `permission_sets`, `permission_set_grants`, `user_permission_set_assignments`, `field_permission_policies`, `screen_action_permissions`, `sod_conflict_rules`.
+     - **G4 (`2F-T20`–`2F-T24`, 5 tables):** `platform_entity_registry`, `platform_widget_registry`, `form_definitions`, `page_layout_definitions`, `navigation_config_overrides`.
+     - **G5 (`2F-T25`–`2F-T28`, 4 tables):** `custom_entity_definitions`, `custom_entity_records`, `custom_entity_field_indexes`, `custom_entity_relationships` *(strictly 9 declarative typed nullable composite FKs + single-target XOR `CHECK` + self-loop guard under `D-07` Option A; overflow branch excluded)*.
+     - **G6 (`2F-T29`–`2F-T34`, 6 tables):** `business_rule_definitions`, `automation_definitions`, `automation_runs`, `automation_run_events` *(Append-Only)*, `automation_dead_letters`, `execution_job_queue` *(portable PostgreSQL transactional outbox under `ADR-NC-06`)*.
+     - **G7 (`2F-T35`–`2F-T36`, 2 tables):** `document_templates`, `notification_templates`.
+  2. **Five-Scope-Class Reconciliation (§2.2):** `3` `Platform-Global` + `33` `Account-Scoped` (`12` `Hybrid` variant + `19` Pure `Account-Scoped` + `2` `Append-Only Ledger`) + `0` `Account-Root` / `Account-Owned Extension` / `Control-Plane` = **`36`**.
+  3. **Architectural Integrity & Runtime Specifications (§10):** Full logical specification of Publishing Integrity (`§10.1`), 4-Layer Inheritance & `.ffconfig` Portability (`§10.2`), 9-Dimension Permissions & SoD (`§10.3`), Custom Entities & 9-Target Typed FKs (`§10.4`), Safe Typed AST & Portable Outbox (`§10.5`), and Logic-Less Document/Notification Templates (`§10.6`).
+  4. **Complete Traceable Existing-Table Amendment Register (§11):** **19 Core Amendments (`D-08` Option A)** + **1 Selected `D-06` Conditional Amendment (`2A-T09.preferences_json`) = `20` Distinct Existing Tables Affected**, carrying forward `2A-T10.approval_limit NUMERIC(22,6)` + `approval_limit_currency_code → iso_currencies(currency_code) ON DELETE RESTRICT`, all 8 inbound Hybrid FK conversions across 7 tables, and `2D-T52`'s 3-category Stage 4 guard matrix & platform approver `CHECK`s; keeping the 4 optional existing-table amendments (`2A-T36`, `2B-T01`, `2C-T01`, `2D-T01`) strictly separate and deferred in `§11.4`.
+  5. **Two-Phase Acyclic Creation DAG & Formal Gate Notice (§12):** Confirmed zero creation deadlocks matching Package 2E `DAG-01`; Stage 2 explicitly open.
+
+---
+
+### 5.14 Stage 13 — Package 2F Cross-Package Reconciliation and Quality Audit (COMPLETED — 2026-12-09)
+
+- **Audit Method:** Programmatic + verbatim cross-package verification directly against workspace files `Package_2A`–`Package_2E v1.3` (`177` consolidated tables, verified `teams = 2A-T24`, `documents = 2D-T60`, `iso_currencies = 2E-T01`) and `FacilityFlow_No_Code_Architecture_and_Gap_Assessment.md` (`v1.3`).
+- **Four Draft Discrepancies Discovered & Corrected in Package 2F During Stage 13:**
+  1. **`ADR-NC-05`–`ADR-NC-08` & `D-04`/`D-05` Cross-Reference Alignment:** Initial draft of Package 2F transposed `ADR-NC-05`..`08` and referenced `D-05` on `2F-T34` instead of `ADR-NC-06`. Corrected across `§1.1`, `§1.2`, `2F-T34`, and `§§10.1–10.5` to match `Assessment v1.3` §§18–19 and `Working File` §5.12 verbatim.
+  2. **Internal Section Pointer (`§1.3`):** Updated deferred existing-table pointer from `§11.3` to `§11.4`.
+  3. **Zero DDL Keywords in Prose (`§10.4`):** Rephrased parenthetical prose mention of runtime DDL so `0` DDL statement tokens appear anywhere in Package 2F.
+  4. **Portability Qualification (`§10.5`):** Qualified worker behavioral parity across Shared Cloud, Dedicated Cloud, and Customer On-Premise as a design objective subject to future cross-environment implementation validation.
+- **Final Independent 18-Point Audit Result (Recorded in Package 2F `§13.2`):** **`18 / 18 PASS` (`0 FAIL`, `0 NOT VERIFIED`)** across all 455 scanned FK targets, group counts, scope totals, Hybrid guards, 8 inbound FK conversions, `2D-T52` outbound/escalation guards & platform approver `CHECK`s, `2D-T53` same-policy & append-only preservation, append-only column hygiene (`2F-T10`, `2F-T32`), preserved revision-aware indexes (`2C-T04`, `2D-T48`, `2D-T51`), stable anchor UUIDs (`2D-T56`, `2A-T05`), `2A-T10` `NUMERIC(22,6)` financial precision, `2A-T09.preferences_json` accounting, deferred-item exclusion, 20-table ID traceability, and zero SQL/DDL compliance.
+
+---
+
+### 5.15 Stage 14 — Final Document Synchronization, Complete Read-Back & Checksums (COMPLETED — 2026-12-09)
+
+- **Cross-Document Synchronization Verification:**
+  - Read back `FacilityFlow_No_Code_Architecture_and_Gap_Assessment.md` (`v1.3`), `FacilityFlow_No_Code_Assessment_Working.md` (`v1.3`), and `Package_2F_No_Code_Metadata_Governance_and_Runtime_Core.md` (`v1.0 — Draft for Technical Review`) directly from disk.
+  - Cleaned 2 historical pre-ratification phrases in Working File `§5.7` (`NC-GAP-18` and Milestone 10 note) so **zero** stale awaiting-decision phrases remain across all three documents.
+  - Verified consistent counts across all three documents: **`36` core new tables** (`G1:10, G2:3, G3:6, G4:5, G5:4, G6:6, G7:2`; `3 Global, 12 Hybrid, 19 Pure Account-Scoped, 2 Append-Only`), **`19` core + `1` selected `D-06` = `20` distinct existing tables affected**, deferred optional tables (`O-1`, `O-2`, `O-3`) and deferred optional existing amendments (`2A-T36`, `2B-T01`, `2C-T01`, `2D-T01`).
+  - Verified all protected Stage 2 files (`Package_2A`–`Package_2E v1.3`), approved architecture/roadmap baselines, `src/`, and Supabase/cloud resources remain **100% unmodified**.
+  - Verified **Stage 2 remains open** and **Stage 3 / Stage 4 have not started**.
+
+#### Finalized Workspace File Metrics & SHA-256 Checksums (2026-12-09)
+
+| Deliverable Path | Revision / Status | Exact Lines | Exact Bytes | Workspace SHA-256 Checksum |
+|---|---|---:|---:|---|
+| `docs/architecture/FacilityFlow_No_Code_Architecture_and_Gap_Assessment.md` | `v1.3 — Decision Ratification and Package 2F Authoring (2026-12-09)` | `847` | `186,347` | `f7f3766d4117028da43425c546533147e7b104f460a9c2fbfa86dbf14e592349` |
+| `docs/database/stage-2/Package_2F_No_Code_Metadata_Governance_and_Runtime_Core.md` | `v1.0 — Draft for Technical Review — Not Formally Approved` | `2,212` | `272,111` | `aa54f57752f3ff98e93b0eda28107005676284b0472774f8f844a7e7f777369d` |
+| `docs/architecture/_working/FacilityFlow_No_Code_Assessment_Working.md` | `v1.3 — Stages 0–14 COMPLETED (2026-12-09)` | *(Computed post-save)* | *(Computed post-save)* | *(Self-checksum computed immediately after final write and reported in the Stage 14 execution report)* |
+
+> **Publication Parity Disclosure:** Workspace SHA-256 checksums verify local workspace file integrity only. They do **not** prove GitHub publication parity without an independent byte-for-byte comparison against published remote files.
+
+- **Outstanding Gated Activities (Not Started — Stop Gate Reached):**
+  1. User technical review and formal approval of `Package 2F` (`Draft for Technical Review — Not Formally Approved`).
+  2. Future reconciliation of approved `Package 2F` into `Package 2E v1.4` (`213` tables) and formal Stage 2 closure.
+  3. Future Stage 3 PostgreSQL RLS design and Stage 4 physical SQL/DDL generation.
+
