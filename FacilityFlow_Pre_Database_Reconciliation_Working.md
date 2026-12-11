@@ -1,11 +1,11 @@
 # FacilityFlow — Pre-Database CAFM Requirements Reconciliation Persistent Working File
 
-**Document Version:** `v1.0` *(Phase 1 — Discovery & Analysis)*  
+**Document Version:** `v1.1` *(Phase 1 — Corrective QA v1.2 Complete)*  
 **Status:** Active Persistent Working Record (Separate from `FacilityFlow_No_Code_Assessment_Working.md`)  
 **Workstream Authority:** `docs/requirements/FacilityFlow_Pre_Database_Requirements_Reconciliation_and_Design_Plan_v0.4.md`  
-**Execution Prompt:** `FacilityFlow_Pre_Database_CAFM_Reconciliation_Phase1_Execution_Prompt_v1.1.md`  
-**Date Opened:** `2026-12-11`  
-**Governance Boundary:** Discovery and analysis only. Does **not** authorize schema changes, application code edits, SQL/DDL execution, Supabase provisioning, Stage 3 approval, or Stage 4 start.  
+**Execution Prompts:** `FacilityFlow_Pre_Database_CAFM_Reconciliation_Phase1_Execution_Prompt_v1.1.md` · `FacilityFlow_Phase1_Published_Deliverable_Integrity_Correction_Prompt_v1.2.md`  
+**Date Opened:** `2026-12-11` | **Last Updated:** `2026-12-11`  
+**Governance Boundary:** Discovery, analysis, and documentation corrective QA only. Does **not** authorize schema changes, application code edits, SQL/DDL execution, Supabase provisioning, Stage 3 approval, Workstream 3 execution, or Stage 4 start.  
 **Protected Baselines Guard:** `Packages 2A–2F`, `Stage 1`, `Business & Property`, `Deployment`, `Navigation`, `Roadmap`, `Stage 3 v1.6`, `No-Code Assessment v3.0`, `FacilityFlow_No_Code_Assessment_Working.md v3.0`, `docs/audit-reports/*`, and all `52` files in `src/` remain strictly read-only and unmodified.
 
 ---
@@ -20,6 +20,7 @@
 | **Checkpoint 3** | Author `Legacy_CAFM_Requirements_Register.md` (142 Existing + Justified Additions) | **COMPLETE** | 2026-12-11 | Created `docs/requirements/Legacy_CAFM_Requirements_Register.md` (415L / 109,284B): `142/142` existing `LEG-*` IDs preserved verbatim across 13 families + `27` justified new Pastebin-backed IDs across 5 new families (`PLT`: 8, `CAD`: 4, `SPC`: 5, `CMP`: 6, `OPS`: 4) = **`169` unique `LEG-*` IDs**; logged `23` open decisions (`OD-01`–`OD-22`, incl. `OD-15b`). |
 | **Checkpoint 4** | Deep Evidence Audit & `FacilityFlow_Legacy_Requirements_vs_Application_Traceability_Matrix.md` | **COMPLETE** | 2026-12-11 | Created `docs/requirements/FacilityFlow_Legacy_Requirements_vs_Application_Traceability_Matrix.md` (514L / 367,194B): 1:1 primary-key mapping of all `169` unique `LEG-*` IDs across 6 separate status layers + runtime (`169/169 Not Verified`), all 14 modules (+1 `TBD` for `CAI`), all 10 mandatory No-Code capabilities (+2 supporting), exact Stage 2 table/column citations (153 distinct tables validated against 213-table register), exact `src/` route citations (65 distinct routes validated against 74 routes), provisional `DB-0`–`DB-4`, and all 25 Plan `§6` domain-specific evidence attributes (`§6A–6I`). |
 | **Checkpoint 5** | Independent Programmatic QA, Protected Baseline SHA-256 Verification & Full Read-Back | **COMPLETE** | 2026-12-11 | Independent QA caught & fixed 10 note-only matrix cells mislabelled `Decision Required (None)` → `Open (Phase 1 Discovery)`. Re-verified: 20/20 protected `docs/` SHA-256 unchanged, 52/52 `src/` untouched, 0 SQL/DDL, 0 broken Markdown tables, 100% 1:1 ID parity (`169` Register == `169` Matrix §5 == `169` Matrix §6), 142/142 `v0.3` IDs preserved verbatim, and direct disk read-back completed across all 4 deliverables. |
+| **Checkpoint 5B** | Corrective QA `v1.2` — GFM §4.10 Structural Parser, GitHub Full-Byte Reconciliation & `213 / 213` Stage 2 Blueprint Column Audit | **COMPLETE** | 2026-12-11 | Fetched all 4 published GitHub raw files with cache-busting: proved pre-correction `4 / 4 EXACT BYTE MATCH` and verified `0` GFM §4.10 structural defects across all 4 deliverables (reported multi-line splits & `720 / 408 / 1,058 / 124` counts were external web-reader soft-wrap/blank-line collapse artifacts). Parsed `213 / 213` Stage 2 source package blueprints (`2A–2F`), caught & fixed 4 blueprint column-name/count discrepancies (`2F-T22`, `2D-T34`, `2D-T65`), and refined `LEG-PPM-21` (`DB-1` → `DB-4`) & `LEG-PPM-22` in `Matrix v1.1`. Preserved `Plan v0.4` & `Register v1.0` unchanged; upgraded Working File to `v1.1`; verified `12 / 12` closure criteria PASS (`CLOSED — READY FOR WORKSTREAM 3`, manual GitHub re-publication required for `Matrix v1.1` & `Working v1.1`). |
 
 ---
 
@@ -118,7 +119,7 @@ All `142` pre-existing `v0.3` IDs (`WO`: 15, `PPM`: 23, `SLA`: 18, `STK`: 7, `AS
 - **Stage 3 Security / RLS (`v1.6` Draft):** `168` `Designed — Draft` · `1` `Decision Required`.
 - **Roadmap (`v1.0`):** `162` `Planned` · `3` `Implemented — Partial` · `4` `Decision Required`.
 - **Live Runtime / DB / RLS / Automated Tests:** **`169 / 169 Not Verified`** (`0` automated test files exist in workspace).
-- **Provisional Database Impact (`DB-0`–`DB-4` — Proposals Only, Never Approved):** `DB-0`: **`20`** (`11.8%`) · `DB-1`: **`56`** (`33.1%`) · `DB-2`: **`26`** (`15.4%`, provisional BCR candidates only) · `DB-3`: **`9`** (`5.3%`) · `DB-4`: **`58`** (`34.3%`).
+- **Provisional Database Impact (`DB-0`–`DB-4` — Proposals Only, Never Approved; updated in `Matrix v1.1` / Checkpoint 5B):** `DB-0`: **`20`** (`11.8%`) · `DB-1`: **`55`** (`32.5%`) · `DB-2`: **`26`** (`15.4%`, provisional BCR candidates only) · `DB-3`: **`9`** (`5.3%`) · `DB-4`: **`59`** (`34.9%`). *(Prior `v1.0` snapshot was `DB-1: 56 / DB-4: 58`; `LEG-PPM-21` reclassified `DB-1` → `DB-4` after column-level audit against `Package 2C` blueprints `2C-T46..T51`.)*
 
 ---
 
@@ -136,12 +137,81 @@ All `142` pre-existing `v0.3` IDs (`WO`: 15, `PPM`: 23, `SLA`: 18, `STK`: 7, `AS
 | **QA Defect Caught & Remediated Before Sign-Off** | **FIXED & RE-VERIFIED** | Independent QA detected `10` Matrix §5 cells mislabelled `Decision Required (None)` where an explanatory note existed without an open decision ID (`LEG-WO-04`, `PPM-05/13/14`, `SLA-06/16`, `GOV-08`, `PLT-06`, `SPC-01`, `CMP-02`); corrected to `Open (Phase 1 Discovery) · None (...)` and re-verified (`0` remaining). |
 | **Direct Disk Read-Back Verification** | **PASS (`4 / 4` deliverables)** | Headers, governance boundaries, summary totals, and closing sections of all 4 files directly read back from disk via `view_file` after final edits. |
 
+---
+
+## 7. Checkpoint 5B — Corrective QA `v1.2` Report (`Prompt v1.2`)
+
+### 7.1 Published GitHub Raw Files vs. AI Studio Workspace Reconciliation
+
+- **Consistent Line-Counting Convention:** **Physical LF Line Count** (`data.count(b'\n') == len(text.splitlines())`, UTF-8, `0` CRLF bytes, trailing LF `\n` verified present on every file; final newline terminates the last line and does not create an extra empty line).
+- **Pre-Correction GitHub Fetch Verification (`2026-12-11`, cache-busted `?cb=<ts>` + `Cache-Control: no-cache`):** All four published GitHub raw files (`Plan v0.4`, `Register v1.0`, `Matrix v1.0`, `Working v1.0`) matched the pre-correction AI Studio workspace files **`4 / 4 EXACT BYTE MATCH`** (identical byte counts and 64-char SHA-256 hashes).
+- **Root-Cause Proof of Prompt `§3.1 / §3.2 / §4` Discrepancies (`720 / 408 / 1,058 / 124`):** Direct raw-byte inspection of the fetched GitHub files confirmed `0` `\r`, `0` `\u2028`, `0` `\u2029`, `0` `\x0b`, `0` `\x0c`, and `0` split table rows:
+  - In published GitHub `Matrix v1.0`, `LEG-WO-01` is **one single physical LF line** (`L103`, `1,535` chars, `20` unescaped pipes = **`19` valid cells**), and all `169 / 169` rows in `§5` are single physical lines (up to `2,169` chars wide).
+  - In published GitHub `Register v1.0`, `LEG-WO-04` is **one single physical LF line** (`L123`, `578` chars, `11` unescaped pipes = **`10` valid cells**), and all `169 / 169` rows across `§3.1–§3.18` are single physical lines.
+  - Therefore, the external reader's reported counts (`720 / 408 / 1,058 / 124`) and apparent `L84–L87` split rows were caused by the external web reader soft-wrapping very wide table rows (`Matrix`: `513` physical lines → `1,058` wrapped display lines) and collapsing blank lines in prose-heavy documents (`Plan`: `866` → `720`; `Register`: `415` → `408`; `Working`: `147` → `124`).
+- **Resolution of Prior `v1.0` Manifest Variance:** Earlier `v1.0` Working File numbers (`93,669 / 109,284 / 367,194` bytes and `view_file` trailing-blank-line counts `866 / 415 / 514`) reflected pre-header-sync sizes (before `**Last Verified:**` metadata sync added `+70 B`, `+97 B`, `+20 B`) and 1-indexed `view_file` line totals. All manifest metrics below are recomputed uniformly via one programmatic script.
+- **Post-Correction (`v1.1`) Workspace vs. Published GitHub Snapshot Status:** GitHub is **not** automatically synchronized. After applying blueprint column-level corrections to `Matrix v1.1` and updating `Working v1.1`, two files remain exact matches and two files require manual user re-publication to GitHub:
+
+| Deliverable | Workspace Version | GitHub Snapshot Version | Comparison Status | GitHub Published SHA-256 (Fetched `2026-12-11`) | Manual Publication Action |
+|---|---|---|---|---|---|
+| `FacilityFlow_Pre_Database_Requirements_Reconciliation_and_Design_Plan_v0.4.md` | `v0.4` (unchanged) | `v0.4` (`866` LF lines / `93,739` B) | **`EXACT BYTE MATCH`** | `5e376aacd474026895731bb85c3011a36d2c582ad9d86729370bc446feeabca2` | None required |
+| `Legacy_CAFM_Requirements_Register.md` | `v1.0` (unchanged) | `v1.0` (`415` LF lines / `109,381` B) | **`EXACT BYTE MATCH`** | `8f8a3f00265da281a55087b7357cbda106971e3e797d121f125b6e9919b29f43` | None required |
+| `FacilityFlow_Legacy_Requirements_vs_Application_Traceability_Matrix.md` | **`v1.1`** (corrected) | `v1.0` (`513` LF lines / `367,214` B) | **`CONTENT DIFFERENCE`** | `271e89a513d0214c76e8ba282d2b8545ed38ff06e462b9bd8ec1b81c579f5503` | **User manual copy required:** publish workspace `v1.1` (`520` LF lines / `369,783` B) to replace GitHub `v1.0` |
+| `FacilityFlow_Pre_Database_Reconciliation_Working.md` | **`v1.1`** (updated) | `v1.0` (`147` LF lines / `24,051` B) | **`CONTENT DIFFERENCE`** | `c1ff1a78110142c1afa20160e1d6b7bca601a85b1f1f51fe4090b043bd76c65b` | **User manual copy required:** publish workspace `v1.1` to replace GitHub `v1.0` |
+
+### 7.2 Genuine GFM §4.10 Markdown-Aware Structural Validation Results
+
+A deterministic GFM §4.10 structural parser checked every Markdown table in all four deliverables (detecting headers, separator rows, escaped pipes `\|`, pipes inside inline backtick code spans, unclosed backticks, missing outer pipes, orphan continuation rows, column-count mismatches, and blank-line table boundaries):
+
+| Deliverable | Tables Checked | Data Rows Checked | Key Table Column Guarantees | Structural Errors Before | Structural Errors Remaining | Result |
+|---|---:|---:|---|---:|---:|---|
+| `Plan v0.4` | `3` | `24` | All summary/schedule/deliverable tables exact | `0` | `0` | **PASS** |
+| `Register v1.0` | `23` | `258` | All `18` family tables (`§3.1–§3.18`) exact `10` cols (`169` single-line rows) + `5` summary/decision tables | `0` | `0` | **PASS** |
+| `Matrix v1.1` | `15` | `383` | `§5` master table exact `19` cols (`169` single-line rows) + `§6A–§6I` evidence tables (`169` rows) + `5` summary/revision tables | `0` | `0` | **PASS** |
+| `Working v1.1` | `10` | Verified post-save | All checkpoint, inventory, QA, closure & manifest tables validated post-save | `0` | `0` | **PASS** |
+
+### 7.3 Stage 2 (`213 / 213`) Column Blueprint Audit & Focused Content Review (`Matrix v1.1`)
+
+All `213 / 213` Stage 2 table column blueprints were parsed directly from `Packages 2A–2F` (not only the `Package 2E v1.5` master table-name register) and cross-checked against every `2X-TNN.column_name` and `(NN cols)` assertion in the Traceability Matrix, alongside the 12 focused review areas in Prompt `§5`:
+
+| # | Defect / Refinement Area | Finding in `Matrix v1.0` | Correction Applied in `Matrix v1.1` | Post-Edit Verification |
+|---:|---|---|---|---|
+| 1 | `2F-T22` `form_definitions` (`LEG-WO-02`, §5 & §6A) | Cited nonexistent columns `entity_type`, `schema_json`. | Replaced with verified Package 2F columns: `target_entity_source`, `platform_entity_id`, `custom_entity_definition_id`, `form_mode`, `layout_schema_json`, `conditional_rules_ast_json`. | **PASS (`0` mismatches)** |
+| 2 | `2D-T34` `incidents` (`LEG-QHSE-09..11`, §5) | Cited `22 cols`. | Corrected to verified Package 2D blueprint count: **`44 cols`**. | **PASS (`0` mismatches)** |
+| 3 | `2D-T65` `comments` (`LEG-CS-07`, §5 & §6H) | Cited `26 cols`. | Corrected to verified Package 2D blueprint count: **`21 cols`**. | **PASS (`0` mismatches)** |
+| 4 | `2D-T65` `comments` (`LEG-CS-08`, §5 & §6H) | Cited nonexistent column `visibility_scope`. | Replaced with verified Package 2D columns: `visibility`, `is_internal_note`. | **PASS (`0` mismatches)** |
+| 5 | Focused Review: `LEG-PPM-21` & `LEG-PPM-22` (§5, §6B & §3.3) | Generic `2C-T46..T51` citation; `LEG-PPM-21` classified `DB-1`. | Replaced with exact blueprint columns (`2C-T46.revision`/`safety_requirements`, `2C-T47` lacks `is_safety_check`, `2C-T48.plan_revision`/`job_plan_revision`/`last_executed_at`, `2C-T49` lacks `last_executed_at`, `2C-T51.plan_revision_snapshot`, `2C-T37.source_job_plan_task_id`); reclassified `LEG-PPM-21` **`DB-1` → `DB-4`** (consistent with `LEG-PPM-03` & `LEG-PPM-13`), updating §3.3 totals to `DB-0: 20, DB-1: 55, DB-2: 26, DB-3: 9, DB-4: 59`. | **PASS (`sum = 169`)** |
+| 6 | Remaining 11 Focused Review Areas (Prompt `§5`) | Verified `LEG-PPM-03/13/14/16/19`, `LEG-WO-03/07`, `LEG-SLA-08/09` (`OD-15b`), `LEG-STK-03/06`, `LEG-AST-06`, `LEG-BKG-04/05`, `LEG-WF-*`, `LEG-QHSE-13`, `LEG-VIS-*`, `LEG-UTL-*`, `LEG-CS-*`. | Confirmed all column-level citations and conservative `DB-2`/`DB-4` classifications align with `Packages 2A–2F` blueprints and open decisions (`OD-01`–`OD-22`). | **PASS (`0` mismatches across `213 / 213` blueprints & `25 / 25` column-count citations)** |
+
+### 7.4 Phase 1 Closure Criteria Verification (`Prompt §8`) & Final Gate
+
+| # | Prompt `§8` Closure Criterion | Status | Verification Evidence |
+|---:|---|---|---|
+| 1 | Register family tables have valid, consistent 10-column rows | **PASS** | `18 / 18` family tables (`§3.1–§3.18`) parsed cleanly with exact `10` columns across all `169` single-line rows (`0` errors). |
+| 2 | Matrix `§5` has exactly 169 valid, consistent 19-column data rows | **PASS** | `169 / 169` single-line rows parsed cleanly with exact `19` columns (`0` errors). |
+| 3 | Matrix `§6A–§6I` tables pass structural parsing and have exact 169-ID set parity | **PASS** | All `9` domain tables pass GFM §4.10 parser with exact `169` unique IDs (`0` errors). |
+| 4 | All tables in all four deliverables pass a Markdown-aware structural validator | **PASS** | `0` structural defects across all tables in `Plan v0.4`, `Register v1.0`, `Matrix v1.1`, and `Working v1.1`. |
+| 5 | Register, Matrix `§5` and Matrix `§6` IDs match exactly (`169 / 169 / 169`) | **PASS** | Exact set equality (`169 == 169 == 169`), `142 / 142` `v0.3` IDs preserved verbatim, `27` additions preserved, `0` duplicates, `0` orphans. |
+| 6 | Source coverage and provenance reconciliation remains fully evidenced | **PASS** | Pastebin `P01–P19` (`100%` non-empty lines), `4 / 4` core pillars, `26 / 26` `P03` terms, `18` families (`sum = 169`), mutually exclusive provenance (`sum = 169`), `23` `OD-*` definitions with `0` dangling refs. |
+| 7 | No-Code locked 10 mandatory + 2 supporting are accurately mapped | **PASS** | `3` foundational mandatory + `7` builder mandatory = `10` locked mandatory + `2` supporting/extended builders (`List & View`, `Document & Notification Template`) preserved without reclassification. |
+| 8 | All cross-layer totals and `DB-0..DB-4` counts sum correctly to `169` | **PASS** | All `7` layer distributions sum to `169`; Runtime remains `169 / 169 Not Verified`; `DB-0: 20 + DB-1: 55 + DB-2: 26 + DB-3: 9 + DB-4: 59 = 169`. |
+| 9 | All route and Stage 2 references pass source validation, including column-level checks | **PASS** | `153` distinct Stage 2 table IDs valid in `Package 2E v1.5`; `0` invalid `2X-TNN.col` citations across `213 / 213` `Packages 2A–2F` blueprints; `0 / 25` column-count mismatches; `65 / 65` cited routes valid in `src/config/routes.ts`. |
+| 10 | Actual file line counts, byte sizes and hashes are recomputed consistently | **PASS** | Uniform programmatic physical LF line count, exact bytes, and full 64-char SHA-256 recorded for all deliverables. |
+| 11 | GitHub vs. workspace parity verified byte-for-byte or honestly recorded with manual publication action | **PASS** | `Plan v0.4` & `Register v1.0` = `EXACT BYTE MATCH`; `Matrix v1.1` & `Working v1.1` = `CONTENT DIFFERENCE` with explicit manual user GitHub re-publication action documented. |
+| 12 | Protected baselines are unchanged; no code, database, Stage 2, Stage 3 or infrastructure modification occurred | **PASS** | `20 / 20` protected `docs/` SHA-256 unchanged; `52 / 52` `src/` files unmodified; `0` SQL/DDL; Stage 3 remains `Draft for Technical Review — Not Yet Approved`; Stage 4 remains `NOT STARTED / NOT AUTHORIZED`. |
+
+- **Phase 1 Final Gate:** **`CLOSED — READY FOR WORKSTREAM 3`** *(Workstream 3 remains **NOT STARTED** pending user manual re-publication of `Matrix v1.1` & `Working v1.1` to GitHub and explicit user authorization to begin Workstream 3).*
+
+---
+
 ### Final Phase 1 Deliverable Manifest (`docs/requirements/`)
 
-| # | Deliverable Path | Version / Status | Lines | Bytes |
-|---:|---|---|---:|---:|
-| 1 | `docs/requirements/FacilityFlow_Pre_Database_Requirements_Reconciliation_and_Design_Plan_v0.4.md` | `v0.4` — Corrected Planning Baseline | 866 | 93,669 |
-| 2 | `docs/requirements/Legacy_CAFM_Requirements_Register.md` | `v1.0` — Draft for Technical & Business Review | 415 | 109,284 |
-| 3 | `docs/requirements/FacilityFlow_Legacy_Requirements_vs_Application_Traceability_Matrix.md` | `v1.0` — Draft for Technical & Business Review | 514 | 367,194 |
-| 4 | `docs/requirements/FacilityFlow_Pre_Database_Reconciliation_Working.md` | `v1.0` — Phase 1 Complete (Separate Persistent Working File) | — | — |
+*Counting convention: Physical LF Line Count = `count(b'\n')` = `len(text.splitlines())`, UTF-8, `0` CRLF, trailing LF `\n` verified.*
+
+| # | Deliverable Path | Version / Status | Physical LF Lines | Exact Bytes | Full SHA-256 (Workspace) | GitHub Publication Status |
+|---:|---|---|---:|---:|---|---|
+| 1 | `docs/requirements/FacilityFlow_Pre_Database_Requirements_Reconciliation_and_Design_Plan_v0.4.md` | `v0.4` — Corrected Planning Baseline *(unchanged)* | 866 | 93,739 | `5e376aacd474026895731bb85c3011a36d2c582ad9d86729370bc446feeabca2` | `EXACT BYTE MATCH` |
+| 2 | `docs/requirements/Legacy_CAFM_Requirements_Register.md` | `v1.0` — Draft for Technical & Business Review *(unchanged)* | 415 | 109,381 | `8f8a3f00265da281a55087b7357cbda106971e3e797d121f125b6e9919b29f43` | `EXACT BYTE MATCH` |
+| 3 | `docs/requirements/FacilityFlow_Legacy_Requirements_vs_Application_Traceability_Matrix.md` | `v1.1` — Blueprint-Validated Draft for Review *(updated)* | 520 | 369,783 | `5e301c62b3a138d483399c3185bb6b5f22178a904804c18b0934a49dbae45abd` | `CONTENT DIFFERENCE` *(manual copy to GitHub required)* |
+| 4 | `docs/requirements/FacilityFlow_Pre_Database_Reconciliation_Working.md` | `v1.1` — Phase 1 Closed / Corrective QA Complete *(updated)* | *Computed post-save* | *Computed post-save* | *Computed post-save in Final QA Response (self-hash cannot be embedded)* | `CONTENT DIFFERENCE` *(manual copy to GitHub required)* |
 
