@@ -1,0 +1,35 @@
+FacilityFlow — Working File v2.7 Completion & Workspace QA Report
+Current Synchronization Status: Workspace Saved — Awaiting User-Initiated GitHub Sync (Working File v2.7 is saved in the AI Studio workspace only; it has not been pushed, published, or read back on GitHub yet.)
+1. Modified File & Post-Save Measurements
+Sole Project Document Modified: docs/requirements/FacilityFlow_Pre_Database_Reconciliation_Working.md (v2.6 → v2.7)
+Size / Lines: 184,489 bytes · 785 LF lines (0 CRLF, 0 bare CR, exact 1 trailing LF)
+Structure: 34 GFM tables / 278 data rows / 0 GFM errors · 0 SQL/DDL fences · sequential ## 1.–## 12. and ### 12.1–### 12.11
+AI Studio Workspace Raw-File SHA-256: ef47f450953c4c4ba48770167a746b06c0825f689ece1c9d46fe5dc14cbb9aa1 (measured externally post-save; not self-embedded)
+Expected Git Blob SHA-1 (sha1("blob 184489\0" + raw)): c328272c88cb3fb5babebac3232a3bde9533d370 (measured externally post-save; not self-embedded)
+Separately Tracked AI Studio Prompt Asset (Untouched Attachment):
+public/assets/aistudio/FacilityFlow_v2.7_Post_Sync_Status_and_Archive_Ledger_Closeout_Prompt_v1.0_32ba7c9a.md (17,158 bytes · local Git blob SHA-1 0ade8fd5c441a4ff1d4aa91a1ca7db521a64e67e) — expect this as the second changed path in the full parent/child Git tree diff once synced.
+Execution-Time Live GitHub Re-Fetch Honesty:
+Public archive (hammmer/chatgpt-gemini, main): Live-verified via GitHub API — latest commit 7246e6ded7233d0f872287e8cdd871a212570196 (2026-12-12T13:25:26Z), file FacilityFlow_Prompt_Responses/FacilityFlow_v2.6_Comprehensive_Publication_and_Repository_Reconciliation_Response.md (8,456 bytes, Git blob SHA-1 dfb0aff109940af13221caa6e558ae9f0d840702).
+Private project repository (hammmer/facilityflow-nocode, main): Container lacks .git/gh/GitHub credentials (HTTP 404 on unauthenticated API calls); pre-edit workspace v2.6 matched published Git blob SHA-1 6a79f54c6a811f01c87f22468abef8bfec30bd2a, and §12.11 records the independently verified v2.6 commit evidence from Prompt §2 while preserving strict Git blob SHA-1 vs. AI Studio-reported workspace SHA-256 separation.
+2. Independent Workspace QA Checklist (Prompt §7 — 14 / 14 Checks)
+#	Prompt §7 Verification Check	Status	Evidence
+1	Header & top-level metadata no longer describe v2.6 as awaiting sync	PASS	Lines 3–4 record v2.6 as Published to GitHub main — Commit 70b04dc7b5082e29999771f19b65c673f9fa4d33 — GitHub Read-Back Verified and v2.7 as Workspace Saved — Awaiting User-Initiated GitHub Sync.
+2	Governance Boundary current status says v2.6 is published & read back	PASS	Line 9 records verified v2.6 publication (70b04dc7b5082e29999771f19b65c673f9fa4d33, 2026-12-12T13:28:36Z, blob 6a79f54c6a811f01c87f22468abef8bfec30bd2a, 2-path tree diff) and time-qualifies v2.7 as awaiting user sync.
+3	Active Working Record metadata identifies v2.6 as published baseline & v2.7 as ledger correction	PASS	Line 13 explicitly distinguishes Published Baseline v2.6 (70b04dc7b5082e29999771f19b65c673f9fa4d33) from Current Workspace Revision v2.7 (Workspace Saved — Awaiting User-Initiated GitHub Sync).
+4	Revision History v2.6 chronology & v2.7 entry are accurate	PASS	Line 25 captures full v2.6 save → user sync → verified commit/2-path chronology; Line 26 adds the v2.7 post-sync ledger closeout row.
+5	§1 checkpoint tracker no longer shows v2.6 as awaiting sync	PASS	Line 54 marks v2.6 COMPLETE — Published to GitHub main; read-back verified with its exact 2-path summary; Line 55 adds the v2.7 ledger-closeout row (Workspace Saved — Awaiting User-Initiated GitHub Sync).
+6	§12.11 records exact verified v2.6 commit & two-path tree diff	PASS	Lines 767–785 record commit 70b04dc7b5082e29999771f19b65c673f9fa4d33, parent bd9164f7383c1f662e440d2a71211a3bca6fe20e, timestamp, message, Working File blob 6a79f54c6a811f01c87f22468abef8bfec30bd2a, prompt asset blob 384e585d7426adb3a881367aca7334c90f99b704, and separate AI Studio-reported workspace SHA-256 (37aa1f7db3e3d5eda3c7f24b94da2cbce9aebe58dbccc0810e9efa3bc153f37b).
+7	§12.10 identifies v2.6 response archive file using live commit & blob SHA	PASS	Lines 746–754 update Latest Verified Response File to FacilityFlow_Prompt_Responses/FacilityFlow_v2.6_Comprehensive_Publication_and_Repository_Reconciliation_Response.md (7246e6ded7233d0f872287e8cdd871a212570196, 2026-12-12T13:25:26Z, blob dfb0aff109940af13221caa6e558ae9f0d840702), retaining v2.4 historically.
+8	§12.7 has historical point-in-time notice without altering original QA evidence	PASS	Line 667 adds the v2.7 Historical Point-in-Time Notice directly under ### 12.7; lines 669–671 preserve original v2.4 QA bullets verbatim.
+9	§§12.6, 12.8, and 12.9 remain accurate historical snapshots	PASS	§12.6 and §12.8 preserve their existing historical notices and content; §12.9 is retitled historical with a v2.7 Historical Release Record Notice (line 713) clarifying its v2.6 pre-sync row is superseded by §12.11.
+10	No current-status sentence says v2.6 is unpublished/awaiting sync; historical & v2.7 notices clearly time-qualified	PASS	Full-file scan confirmed zero unqualified current-status statements leaving v2.6 pending; only time-qualified historical chronology (§12.9 L737, §12.11 L771) and future v2.7 sync notices remain.
+11	User-initiated AI Studio sync process accurately documented	PASS	Lines 5, 9, 756–764, 771, and 785 document connected workspace, no automatic sync, explicit Push to GitHub → Sync to a repository, and independent GitHub read-back.
+12	Zero changes to any other project file, Stage 2/3/4 baseline, src/, Supabase, or archive settings	PASS	Modification-time scan across docs/ (36 files) & src/ (52 files) confirms only the Working File changed; 7 / 7 Batch 3 specs & v1.3 governance files match published Git blob SHAs; 0 SQL/DDL; 0 Supabase; hammmer/chatgpt-gemini untouched.
+13	Valid UTF-8, LF endings, 1 trailing LF, valid GFM tables, sequential headings, no truncation, no self-embedded SHA	PASS	UTF-8 valid, 184,489 B, 785 LF lines, 0 CRLF/0 CR, 1 trailing LF, 34 tables / 278 rows / 0 GFM errors, ## 1.–## 12. & ### 12.1–### 12.11 sequential, SelfEmbedded_SHA256=False, SelfEmbedded_GitBlob=False.
+14	Direct workspace read-back after save confirms v2.7 & all intended content	PASS	Direct disk read-back (view_file) verified lines 1–65 and lines 635–786 on disk post-save.
+3. Next Action Required (User-Initiated GitHub Sync) & Hard Stop Gate
+Saving in the AI Studio workspace does not automatically synchronize GitHub. To publish v2.7:
+In the AI Studio workspace toolbar, select Push to GitHub → Sync to a repository.
+Target repository hammmer/facilityflow-nocode, branch main, and complete the sync.
+After syncing, perform an independent GitHub read-back to verify Working File Git blob SHA-1 c328272c88cb3fb5babebac3232a3bde9533d370 and the complete 2-path parent/child Git tree diff (Working File modified + v2.7 prompt asset 0ade8fd5c441a4ff1d4aa91a1ca7db521a64e67e added).
+Stopped cleanly before GitHub publication and before Batch 4 (3I, 3J, 3K). No other project files, baselines, SQL/DDL, application code, Supabase resources, or archive-repository settings were altered.
