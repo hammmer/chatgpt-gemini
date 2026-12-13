@@ -1,0 +1,66 @@
+FacilityFlow Workstream 3 — Batch 5 Final Execution Report (Domains 3L & 3M)
+1. Overall Status
+COMPLETE WITH OPEN ITEMS — All 7 authorized Workstream 3 Batch 5 deliverables (WS3L v1.0, WS3M v1.0, 4 cumulative governance registers at v1.5, and Working File v2.9) are completed, independently QA-verified, and read back from disk in the AI Studio workspace (Workspace Saved — Awaiting User-Initiated GitHub Sync). Open decision gates OD-20 (Open — Decision Required), FD-DEC-044..FD-DEC-051, and carry-forward OD-01..OD-22 remain explicitly open with zero silent resolution.
+2. Checkpoints 0–5 Status & Evidence
+Checkpoint	Status	Evidence Summary
+Checkpoint 0 (Baseline & Authorization Gate)	COMPLETE	Verified starting published baseline (hammmer/facilityflow-nocode, main, commit 2da0c825169a6fe2d6486a7b809c4887a249cd4e, 2026-12-12T14:38:56Z), pre-edit Working File v2.8 (882L / 211,200B, Git blob SHA-1 88631b59acae54367640ea0fcaa4de44b6e19992), 34 / 34 protected/frozen/Batch-1–4 baselines + 52 / 52 src/ files intact, exact 15 primary Batch 5 IDs (LEG-MOB-01..07, LEG-GOV-01..08), and approved Stage 2 2A/2B/2D/2F schemas.
+Checkpoint 1 (WS3L v1.0)	COMPLETE	Authored 26-section specification for Domain 3L (Mobilization & Demobilization Planner) under Module 08 reusing Module 10 (2D-T23..T28) planning/Gantt primitives with zero duplicate master records.
+Checkpoint 2 (WS3M v1.0)	COMPLETE	Authored 26-section specification for Domain 3M (Governance Matrix, RACI, Authority Thresholds & SoD) under Module 14 configuration + Module 13 reporting while preserving M01–M12 process ownership and keeping OD-20 explicitly Open — Decision Required.
+Checkpoint 3 (Cumulative Registers v1.5)	COMPLETE	Updated Acceptance Catalogue (v1.5), Decision Register (v1.5), Domain Dependencies (v1.5), and Coverage Matrix (v1.5), preserving all prior Batches 1–4 rows verbatim.
+Checkpoint 4 (Stage 2/3 Impact & Independent QA)	COMPLETE	Audited all Batch 5 table/column citations against approved Stage 2 2A–2F schemas, checked Stage 3 v1.6 draft read-only, caught and remediated 3 Pass 1 findings (2B-T01/T04 → 2B-T02/T03, 2D-T45 audit_events → audit_logs, WS3M §1 LEG-WRK-01/02 → LEG-WF-01/02), and re-verified to 0 errors.
+Checkpoint 5 (Working File v2.9, Disk Read-Back & Hard Stop)	COMPLETE	Updated Working File to v2.9 (§14), read back all 7 deliverables directly from disk confirming UTF-8, LF-only, single trailing LF, 0 GFM errors, 0 SQL/DDL, 0 self-hashes, exact SHA-256 & Git blob SHA-1 hashes, and stopped before Batch 6 and before GitHub sync.
+3. Domain 3L Coverage (Mobilization & Demobilization Planner)
+Primary LEG-* IDs (7): LEG-MOB-01, LEG-MOB-02, LEG-MOB-03, LEG-MOB-04, LEG-MOB-05, LEG-MOB-06, LEG-MOB-07 (1 Specified — Complete [LEG-MOB-05] + 6 Specified — Partial [LEG-MOB-01..04, 06..07]).
+Functional Capabilities: 12 (FD-3L-01–FD-3L-12).
+Business Rules: 10 (BR-3L-01–BR-3L-10).
+Acceptance Scenarios: 22 (AT-3L-01–AT-3L-22, all Not Verified).
+New Decisions: 4 (FD-DEC-044, FD-DEC-045 [Open — Provisional Baseline Proposed]; FD-DEC-046, FD-DEC-047 [Open — Decision Required]); interfaces open OD-04 and OD-20.
+Interface Contracts: 8 (IF-3L-01–IF-3L-08).
+Architecture & Ownership: Primary owner Module 08 reusing Module 10 (2D-T23..T28) planning/Gantt primitives (zero Module 15; zero second project engine; works with or without optional Contract Management 2A-T29).
+4. Domain 3M Coverage (Governance Matrix, RACI, Authority Thresholds & SoD)
+Primary LEG-* IDs (8): LEG-GOV-01, LEG-GOV-02, LEG-GOV-03, LEG-GOV-04, LEG-GOV-05, LEG-GOV-06, LEG-GOV-07, LEG-GOV-08 (1 Specified — Complete [LEG-GOV-08] + 7 Specified — Partial [LEG-GOV-01..07]).
+Functional Capabilities: 12 (FD-3M-01–FD-3M-12).
+Business Rules: 10 (BR-3M-01–BR-3M-10).
+Acceptance Scenarios: 22 (AT-3M-01–AT-3M-22, all Not Verified).
+New Decisions: 4 (FD-DEC-048, FD-DEC-049 [Open — Decision Required]; FD-DEC-050, FD-DEC-051 [Open — Provisional Baseline Proposed]).
+Explicit OD-20 Status: Open — Decision Required (preserved open in both WS3M v1.0 and Decision Register v1.5; Options A–D documented without silent resolution; zero invented business policy thresholds, quorum counts, delegation durations, or override rules).
+Interface Contracts: 7 (IF-3M-01–IF-3M-07).
+Architecture & Ownership: Primary governance administration owner Module 14, cross-cutting reporting Module 13, operational process ownership retained in M01–M12; strict non-replacement security floor (BR-3M-01) separating RACI, authority/delegation, workflow, RBAC, RLS/FLS, server-side SoD, and audit.
+5. Updated Cumulative Totals (v1.5)
+Acceptance Scenarios: 270 (226 prior Batches 1–4 preserved verbatim + 22 AT-3L-* + 22 AT-3M-*; 270 / 270 Not Verified, 0 executed).
+Interface Contracts: 85 (70 prior preserved verbatim + 8 IF-3L-* + 7 IF-3M-*).
+Decisions: 74 (23 OD-* + 51 FD-DEC-001..051): 0 Resolved · 53 Open — Decision Required · 21 Open — Provisional Baseline Proposed (FD-DEC-052 reserved for Batch 6).
+169-ID Coverage Matrix (169 / 169 unique primary IDs; 169 / 169 Not Verified):
+Specified — Complete: 41 (+2)
+Specified — Partial: 82 (+13) → 123 Specified
+Decision Required: 1 (3J LEG-OPS-01 / OD-01 CAI Module)
+Pending: 45 (24 Batch 6 [3N, 3O, 3P] + 21 Batch 7 [3Q, 3R])
+6. Deliverable Paths, Versions, Sizes & Cryptographic Hashes (Direct Disk Read-Back)
+Raw-file SHA-256 and Git blob SHA-1 (sha1("blob <bytes>\0" + raw_bytes)) are listed separately below.
+#	File Path	Action & Version	LF Lines	Exact Bytes	Raw-File SHA-256	Git Blob SHA-1 (Not SHA-256)
+1	docs/requirements/functional-specifications/FacilityFlow_WS3L_Mobilization_and_Demobilization_Planner_Functional_Specification.md	NEW (v1.0)	361	63,665	de1dfe23f7380a738db4c0460ae52ef1543d075f9e308eec3330646993cbcc7e	247b64a46cb709870104b0dd7e0f24d02011eefe
+2	docs/requirements/functional-specifications/FacilityFlow_WS3M_Governance_Matrix_RACI_Authority_Thresholds_and_SoD_Functional_Specification.md	NEW (v1.0)	378	70,263	a97a38b6b0cb154d17f6305f73a8b22fd877339a42b8ce1ae2848bee806b5d70	8d8377e004af52754db315e158b4aef3438afd10
+3	docs/requirements/FacilityFlow_Expanded_Operations_Acceptance_Catalogue.md	UPDATED (v1.5)	405	197,128	f99424499315d60f13611b7392a8a3dde3b5fab915e69dea5d06119cd5016289	26897f3a7fb7fea893270e451d7cbe68c84a58a4
+4	docs/requirements/FacilityFlow_Workstream3_Decision_Register.md	UPDATED (v1.5)	140	90,680	a7ef39e6e29f0ad1fe0691998b4829bdf833e870092dfe848e884dbfc148ba84	b0f3140a49a1ca1c05bde1375676a34d3aa2aabf
+5	docs/requirements/FacilityFlow_Workstream3_Domain_Dependencies_and_Interfaces.md	UPDATED (v1.5)	231	106,644	645c9cf2cca799243306e08f525248a591a266ee011e3ba7aceae33e4b2bfec3	18423fd6d6b62346a58fc0b136f3faa77d1cc7d5
+6	docs/requirements/FacilityFlow_Workstream3_Functional_Design_Coverage_Matrix.md	UPDATED (v1.5)	406	106,848	86a2e33e1a6c40175038c74c305a106ed641e28f02a4d5e6449bbede7fc62452	90ece1c85577f30d65b04ceba07feb9edec3b4d4
+7	docs/requirements/FacilityFlow_Pre_Database_Reconciliation_Working.md	UPDATED (v2.9)	974	232,965	edb3bd33eed16d7314d13d50afcbff8b09c3b99142682ab33bd898a47b0697c3	94b3971c3af539642af55f04a466a0e8a928f733
+(Supporting AI Studio prompt asset public/assets/aistudio/FacilityFlow_Workstream3_Batch5_Functional_Deep_Dive_Execution_Prompt_v1.0_58160edc.md: 409L / 39,648B, SHA-256 58160edcaa271c147c48cb5f8ff7bab9422677f391c2cace89529edffbf746fa, Git blob SHA-1 91002faa50ee656011475669fcb22384cfe12651 — tracked separately, not a primary deliverable.)
+7. Stage 2 Proposal-Only Findings & Stage 3 Draft Review-Only Findings
+Stage 2 Proposals (9 Unapproved Proposals — Approved 213-Table Schema Unchanged):
+Domain 3L (DB-3L-01–DB-3L-05): DB-3L-01 (DB-1: 2D-T23..T25 mobilization indexes/constraints), DB-3L-02 (DB-2/DB-4: mobilization_plans, mobilization_templates, packages/tasks/dependencies, typed mobilization_entity_links), DB-3L-03 (DB-2: M:N project_task_dependencies resolving 2D-T24's single predecessor_task_id, TPL-10 baseline snapshots, task baseline/forecast/actual & external-owner fields), DB-3L-04 (DB-2/DB-4: readiness gates, gate items, time-bound conditional waivers), DB-3L-05 (DB-2/DB-3: demobilization reconciliations & 2F-T34 handback export worker).
+Domain 3M (DB-3M-01–DB-3M-04): DB-3M-01 (DB-2/DB-4: governance_matrices, activities, RACI assignments, TPL-10 version snapshots — gated on OD-20), DB-3M-02 (DB-2: typed authority_threshold_rules & scoped authority_delegations resolving untyped 2D-T51.thresholds_json, scalar 2A-T10.approval_limit, and bare 2A-T09.delegate_user_id), DB-3M-03 (DB-2: transactional_sod_policies extending static 2F-T19 + append-only governance_exception_overrides), DB-3M-04 (DB-3: read-only governance_explain_svc & 2F-T34 gap-scanner worker).
+Stage 3 v1.6 Draft Review Items (Read-Only — Stage 3 v1.6 Unchanged & Not Approved):
+TPL-07/TPL-09 RLS for 3L transition tables, TPL-11/TPL-12 for 3M governance config, and TPL-10 immutability for baseline snapshots, published matrix versions, and override ledgers.
+Formal verification of the Non-Replacement Security Floor (BR-3M-01) across RLS, RBAC, permission sets, and 2A-T35..T37 federation grants.
+2F-T17 FLS masking (apply_to_exports = true) on FM margins, 2D-T26 budgets (TPL-07F), vendor buy-rates, restricted_hr, approval thresholds, and absence reasons across UI, API, and Stage 31 Option C (reporting_ro) exports.
+Server-side static + transactional SoD (2F-T19 + 3M) including substitute-delegation anti-circumvention, immediate fail-closed on delegation expiry/revocation and 3J offboarding, strict BEGIN READ ONLY enforcement on governance_explain_svc, and contract/site isolation on async demobilization handback workers.
+8. QA Checklist Results, Protected Baselines & Exceptions
+QA Checks (12 / 12 PASS): Requirement coverage (15 / 15 primary IDs, 0 gaps/duplicates), Acceptance Catalogue (270 / 270 single-line 7-cell rows, 226 / 226 prior verbatim, 270 / 270 Not Verified), Decision Register (74 total, sequential FD-DEC-044..051, OD-20 & OD-01 explicitly open), Interfaces (85 total, 70 prior preserved), Coverage Matrix (169 / 169 exact parity), Cross-References (0 broken refs after fixing WS3M §1 LEG-WRK-01/02 → LEG-WF-01/02), Stage 2 Verification (0 Batch 5 errors after fixing 2B-T01/T04 → 2B-T02/T03 and 2D-T45 audit_events → audit_logs), Domain Ownership & Security (account_id boundary, tenant_id terminology, non-replacement floor, server-side SoD), File Integrity (all 7 / 7 UTF-8, LF-only, single trailing LF, 0 GFM errors, 0 SQL fences, self_hash = False).
+Protected Baselines & Source Verification: 20 / 20 protected docs/ + 3 / 3 Batch 4 specs (WS3I–3K) verified SHA-256 identical; 3 / 3 frozen Phase 1 deliverables + 11 / 11 prior WS3A–WS3K specs intact; 52 / 52 src/ files strictly untouched.
+Exceptions: None in Batch 5 scope. (Two pre-Batch-5 shorthand labels on frozen Batch 1 line 104 of Domain Dependencies were deliberately left untouched to honor the verbatim preservation rule for prior Batches 1–4.)
+9. Explicit Non-Execution Confirmations & Sync Instruction
+Confirmed: zero SQL/DDL authored or executed, zero approved Stage 2 schema edits, zero Stage 3 approval or implementation, zero Supabase provisioning, zero application source (src/) edits, zero runtime test claims, and zero GitHub publication/sync performed automatically.
+To publish these 7 workspace deliverables to hammmer/facilityflow-nocode (main), use the AI Studio toolbar: Push to GitHub → Sync to a repository.
+10. Next Authorized Gate
+Batch 6 (3N, 3O, 3P) is not started; await separate user authorization.
