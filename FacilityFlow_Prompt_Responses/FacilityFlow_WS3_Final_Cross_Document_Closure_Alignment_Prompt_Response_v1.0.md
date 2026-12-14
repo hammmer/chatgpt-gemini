@@ -1,0 +1,19 @@
+Final Status: DOCUMENT PRECISION ALIGNED — HOLD ACTIVE (Batch 7 NOT approved · Workstream 3 NOT closed · Stage 3 v1.6 draft unchanged · Stage 4 NOT authorized · stopped before user-initiated GitHub synchronization)
+Closure Alignment Report:
+docs/audit-reports/FacilityFlow_WS3_Final_Cross_Document_Closure_Alignment_Report_v1.0.md (v1.0 · 127 LF lines · 21,506 B · SHA-256 a9d3bb27ed0256be1473dd6299cfdd0d205d791974de9bfce514601d6a18172a · Git Blob f97fa3d24df9dc7c7f0e2fa7685b5046db4fc3cc · SELF_HASH=False)
+Modified Files, Versions & Verified Local Hashes (Baseline 5bd4064ca783d3e2f193f356ff809078c1e33067, verified locally on disk; no remote GitHub access in container):
+WS3Q (v1.2 → v1.3, 392 LF, 73,670 B, SHA-256 2a56f402fcfd7326bc69297f8566b0831e9fdf51241c435cb4e0a2f8156226bc): corrected 2A-T01 identity references to 2A-T07 user_identities + 2A-T09 ux_account_memberships_account_identity in BR-3Q-02 and SEC-3Q-05.
+WS3C (v1.1 → v1.2, 423 LF, 90,015 B, SHA-256 644941aef30e039b869b7c01cfd48a26277ae539922eb4fb38390424cb5ad944): aligned independent 2C-T36 HSE flags, approved dual 2D-T32/2C-T36.permit_id link contract, and §22 (AT-3C-06 persisted 'issued_live' & Acceptance Catalogue v1.10).
+WS3R (v1.1 → v1.2, 394 LF, 89,588 B, SHA-256 e8fb6f34718fbd6b71580691d1c3f700f4146ae88168fbe9796f2854c97b390f): aligned independent 2C-T36 HSE flags, approved dual 2D-T32/2C-T36.permit_id link contract (zero reverse 2D-T31→WO FK), and §24 (Acceptance Catalogue v1.10).
+Domain Dependencies (v1.8 → v1.9, 293 LF, 154,234 B, SHA-256 6f7f6f770ee3e317de6b4308bfdd04ac7bda42a303e15507d2b64301bc4c593e): named prior-row exception on IF-3C-08 (removed 2D-T32 permit_approvals & PTW active), minimal IF-3R-01 & §1 row 21 alignment (116 / 118 rows untouched).
+Acceptance Catalogue (v1.9 → v1.10, 577 LF, 301,723 B, SHA-256 86235aed43c164f76e73ac79db898fb48b485f1891c044ecbc439942836e3089): named prior-row exception on AT-3C-06, corrected AT-3Q-05 (2A-T07) & AT-3Q-14 (MEM-OLD archived → MEM-NEW active, valid under ux_account_memberships_account_identity), aligned AT-3R-09–AT-3R-11, updated AT-3R-38 (Decision Register v1.8) (404 / 411 rows untouched).
+Coverage Matrix (v1.9 → v1.10, 466 LF, 144,258 B, SHA-256 db0c2b78418b8d8c3e995c65941027097cb1a1a433a7c7ada3d4928bf9a1f4fc): named prior-row exception on LEG-WO-11 (removed 2D-T31..T32 PTW/approvals), aligned LEG-QHSE-04, updated §5 (Acceptance Catalogue v1.10) (147 / 148 Batch 1–6 rows untouched).
+Working File (v3.3 → v3.4, 1,357 LF, 335,720 B, SHA-256 40b952d380b5b479f4438bd2212eff8cd8e4eaf40286c95a01d7e23ac069c51a, SELF_HASH=False): preserved §16–§18 verbatim and appended §19.
+Decision Register v1.8 (156 LF, 112,476 B, SHA-256 0a9ec086400da3d55c7a841121c0dbef23314483ddcb982e2af767cb5153ec50): UNCHANGED (byte-identical).
+Preserved Counts & QA Differentiation:
+Counts: 169 / 169 unique LEG-* IDs (51 Complete / 117 Partial / 1 Decision Required [LEG-OPS-01] / 0 Pending; 169 / 169 Not Verified), 118 interface contracts, 411 acceptance scenarios (411 / 411 Not Verified, 0 executed), 83 decisions (57 Open Decision Required / 26 Open Provisional / 0 Resolved).
+QA & Non-Execution: Syntactic QA PASS (0 CRLF, 0 GFM table errors, 0 self-hashes); source-based semantic QA against primary Stage 2 (2A, 2C, 2D) PASS (0 errors, 0 regressions from B7-AUD-001..016); runtime/DB/RLS tests NOT EXECUTED (0 / 411). All 52 / 52 src/ files, 0 .sql files, Stage 1/2/3 baselines, 15 untouched Batch 1–6 specs, and all 3 prior audit reports remain byte-identical.
+Remaining Blockers & Hold Gate:
+User-initiated GitHub synchronization to hammmer/facilityflow-nocode (main) and independent external review.
+Formal Batch 7 approval and Workstream 3 closure decision.
+Resolution of 83 open design decisions and execution of Workstreams 4–7 (including WS6 cross-namespace review of out-of-scope WS3R SEC-3R-03 and WS5/Stage 4 dual-link trigger governance) before any Stage 4 DDL or runtime build.
